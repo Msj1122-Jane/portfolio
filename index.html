@@ -1,503 +1,1036 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>马仕瑾 | 内容创作者 · 数据叙事</title>
-  <meta name="description" content="马仕瑾，西南民族大学新闻学在读。内容创作者，数据叙事，技术探索者。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马仕瑾 · 作品集 | 内容策划 · 数据叙事 · 影像</title>
+<meta name="description" content="马仕瑾，西南民族大学新闻学专业。内容策划、公众号运营、数据新闻与影像作品集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   马仕瑾 · 作品集 v4
+   复刻 Port Research / Readymag 横向翻页剧场式视觉
+   深棕 + 粉 + 珊瑚红 + 荧光绿 + 墨绿 · 超大粗黑圆体 · 贴纸插画
+   ============================================================ */
+:root{
+  --brown:#221409;
+  --brown-2:#2E1C10;
+  --pink:#FDADCA;
+  --pink-soft:#FFE1D9;
+  --coral:#EC5D4F;
+  --lime:#A6FF80;
+  --green:#03492F;
+  --cream:#FFFAF7;
+  --ink:#221409;
+  --display:"Arial Rounded MT Bold","Avenir Next","Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  --sans:"Noto Sans SC","PingFang SC","Helvetica Neue",sans-serif;
+  --script:Georgia,"Times New Roman",serif;
+  --mono:"Space Mono","IBM Plex Mono",ui-monospace,monospace;
+  --slide-w:100vw;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--brown);color:var(--cream);
+  font-family:var(--sans);font-size:15px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+img{max-width:100%;display:block}
+::selection{background:var(--lime);color:var(--brown)}
+.hidden{display:none!important}
+
+/* ===== 横向翻页容器 ===== */
+.deck{
+  display:flex;width:100vw;height:100vh;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.deck::-webkit-scrollbar{display:none}
+.slide{
+  flex:0 0 var(--slide-w);width:var(--slide-w);height:100vh;
+  scroll-snap-align:start;position:relative;overflow:hidden;
+  padding:64px 72px 70px;
+}
+.s-brown{background:var(--brown);color:var(--cream)}
+.s-pink{background:var(--pink);color:var(--brown)}
+.s-coral{background:var(--coral);color:var(--cream)}
+.s-lime{background:var(--lime);color:var(--brown)}
+.s-green{background:var(--green);color:var(--cream)}
+.s-cream{background:var(--cream);color:var(--brown)}
+
+/* 深棕木地板纹理 */
+.s-brown::after,.s-coral::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:12%;
+  background:repeating-linear-gradient(178deg,rgba(0,0,0,.16) 0 2px,transparent 2px 9px),linear-gradient(#3A2413,#1B1008);
+  opacity:.9;pointer-events:none;z-index:0;
+}
+.slide>*{position:relative;z-index:1}
+
+/* ===== 固定 UI ===== */
+.hud{position:fixed;z-index:60;pointer-events:none}
+.hud a,.hud button{pointer-events:auto}
+.hud-brand{
+  top:22px;left:0;right:0;text-align:center;
+  font-family:var(--display);font-weight:900;font-size:24px;
+  letter-spacing:.06em;color:var(--brown);mix-blend-mode:difference;
+  filter:invert(1);opacity:.95;
+}
+.hud-menu{
+  top:20px;right:26px;display:flex;gap:8px;
+}
+.cap{
+  font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:.02em;
+  background:var(--lime);color:var(--brown);border:0;border-radius:999px;
+  padding:8px 16px;cursor:pointer;transition:transform .2s,background .2s;
+}
+.cap:hover{transform:rotate(-4deg) scale(1.05)}
+.cap-ghost{background:transparent;border:1.5px solid currentColor;color:var(--cream)}
+.s-pink .cap-ghost,.s-lime .cap-ghost,.s-cream .cap-ghost{color:var(--brown)}
+.hud-page{
+  bottom:24px;left:30px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--cream);mix-blend-mode:difference;
+}
+.hud-dots{
+  bottom:26px;right:30px;display:flex;gap:7px;align-items:center;
+}
+.hud-dots b{
+  width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;
+  opacity:.5;cursor:pointer;transition:.25s;display:block;
+}
+.hud-dots b.on{opacity:1;background:var(--lime);border-color:var(--lime);transform:scale(1.3)}
+.hud-progress{
+  position:fixed;top:0;left:0;height:4px;width:0;background:var(--lime);z-index:70;
+  transition:width .25s;
+}
+
+/* 菜单浮层 */
+.menu-panel{
+  position:fixed;inset:0;z-index:90;background:var(--brown);
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:8vw;gap:6px;
+}
+.menu-panel h2{font-family:var(--display);font-size:14px;letter-spacing:.2em;color:var(--lime);margin-bottom:18px;font-weight:900}
+.menu-panel a{
+  font-family:var(--display);font-weight:900;font-size:clamp(30px,5.4vw,72px);
+  line-height:1.08;color:var(--cream);transition:.2s;
+}
+.menu-panel a span{font-family:var(--mono);font-size:12px;color:var(--lime);margin-right:18px;vertical-align:middle;font-weight:400}
+.menu-panel a:hover{color:var(--pink);transform:translateX(12px)}
+.menu-close{position:absolute;top:24px;right:30px}
+
+/* ===== 通用排版 ===== */
+.mega{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(42px,6.6vw,104px);line-height:.94;letter-spacing:-.035em;
+  text-transform:uppercase;
+}
+.mega-cn{letter-spacing:-.02em;line-height:1.02}
+.mega-sm{font-size:clamp(30px,4.2vw,66px)}
+.script{font-family:var(--script);font-style:italic;font-weight:400}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.75;
+}
+.slide-num{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  position:absolute;top:70px;right:72px;opacity:.6;
+}
+.dash{border-top:2px dashed currentColor;opacity:.35}
+.oval{border:2px dashed currentColor;border-radius:50%;opacity:.3;position:absolute;pointer-events:none}
+.star{position:absolute;pointer-events:none;opacity:.9}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--display);font-weight:900;font-size:13px;
+  background:var(--lime);color:var(--brown);border-radius:999px;
+  padding:10px 20px;transition:.22s;
+}
+.pill:hover{transform:rotate(-3deg) scale(1.04)}
+.pill-sm{font-size:11px;padding:7px 14px}
+.pill-dark{background:var(--brown);color:var(--cream)}
+.pill-pink{background:var(--pink);color:var(--brown)}
+
+/* 入场动画 */
+.rise{opacity:0;transform:translate3d(0,42px,0);transition:opacity .8s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
+.slide.active .rise{opacity:1;transform:none}
+.slide.active .rise:nth-child(2){transition-delay:.08s}
+.slide.active .rise:nth-child(3){transition-delay:.16s}
+.slide.active .rise:nth-child(4){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+
+/* ===== 屏 1 · 舞台开场 ===== */
+.stage{background:var(--brown);padding:0}
+.curtain{position:absolute;inset:0;z-index:0}
+.curtain svg{width:100%;height:100%;display:block}
+.stage-title{
+  position:absolute;top:26px;left:0;right:0;text-align:center;
+  font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.06em;color:var(--brown);
+  z-index:3;
+}
+.stage-sub{
+  position:absolute;top:50%;left:0;right:0;text-align:center;transform:translateY(-42%);
+  z-index:3;
+}
+.stage-sub .big{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(50px,9vw,140px);line-height:.9;letter-spacing:-.04em;color:var(--cream);
+  text-shadow:0 6px 0 rgba(0,0,0,.25);
+}
+.stage-sub .sub{font-family:var(--script);font-style:italic;font-size:clamp(18px,2.4vw,34px);color:var(--pink);margin-top:8px}
+.stage-scroll{position:absolute;left:30px;bottom:34px;z-index:4}
+.stage-foot{position:absolute;right:30px;bottom:36px;z-index:4;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--cream);opacity:.7}
+.birds{position:absolute;bottom:11%;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:14vw;pointer-events:none}
+.bird{width:clamp(120px,15vw,220px)}
+
+/* ===== 屏 2 · 自我介绍 ===== */
+.intro-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;height:100%;align-items:center}
+.intro-title .mega{font-size:clamp(46px,7.2vw,116px)}
+.intro-title .script{font-size:clamp(22px,3.2vw,46px);color:var(--pink);margin-top:12px;display:block}
+.intro-side{position:relative;height:70%;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.intro-note{font-family:var(--script);font-style:italic;font-size:clamp(17px,1.8vw,25px);line-height:1.6;color:var(--cream);opacity:.9}
+.intro-oval{width:120%;height:46%;left:-10%;top:24%;transform:rotate(-8deg)}
+.intro-bird{width:clamp(140px,17vw,250px);align-self:flex-end;transform:rotate(-8deg)}
+
+/* ===== 屏 3 · 跑马灯 + 提问 ===== */
+.ticker{
+  position:absolute;top:0;left:0;right:0;height:76px;background:var(--coral);
+  display:flex;align-items:center;overflow:hidden;white-space:nowrap;z-index:2;
+  border-bottom:2px solid var(--brown);
+}
+.ticker-track{
+  display:inline-flex;gap:36px;animation:marquee 26s linear infinite;
+  font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:-.01em;color:var(--cream);
+}
+.ticker-track i{font-style:normal;color:var(--lime)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ask-wrap{height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.ask-wrap .mega{font-size:clamp(44px,7vw,112px);max-width:16ch}
+.ask-choice{display:flex;gap:9vw;margin-top:38px;font-family:var(--script);font-style:italic;font-size:clamp(24px,3.4vw,52px);opacity:.9}
+.ask-choice span:nth-child(2){color:var(--cream);opacity:.55}
+.ask-bird{position:absolute;right:9%;bottom:14%;width:clamp(90px,10vw,150px)}
+
+/* ===== 作品卡片（屏 4/5/6） ===== */
+.works-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:26px}
+.works-head .mega{font-size:clamp(40px,6vw,92px)}
+.works-head .script{font-size:clamp(18px,2.4vw,34px);opacity:.85}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.work-card{
+  background:var(--cream);color:var(--brown);border:2px solid var(--brown);
+  padding:0 0 18px;position:relative;transition:transform .25s;
+  box-shadow:6px 6px 0 rgba(34,20,9,.9);
+}
+.work-card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.work-cover{aspect-ratio:16/9;background-size:cover;background-position:center;border-bottom:2px solid var(--brown);position:relative}
+.work-cover.contain{background-size:contain;background-repeat:no-repeat;background-color:#EAF3EC}
+.work-tag{
+  position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;
+  background:var(--lime);color:var(--brown);padding:4px 9px;border-radius:999px;
+}
+.work-body{padding:14px 16px 0}
+.work-body h3{font-family:var(--display);font-weight:900;font-size:20px;line-height:1.25}
+.work-body p{font-size:12.5px;line-height:1.7;margin-top:8px;opacity:.78}
+.work-body .wk-meta{font-family:var(--mono);font-size:10px;letter-spacing:.06em;margin-top:12px;opacity:.6}
+
+/* 文字封面（无图作品） */
+.txt-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,46px);letter-spacing:.06em;text-align:center;line-height:1.1}
+.tc-brand{background:var(--pink);color:var(--brown)}
+.tc-orange{background:var(--lime);color:var(--brown)}
+.tc-research{background:var(--green);color:var(--cream)}
+.tc-guard{background:var(--brown);color:var(--lime)}
+.tc-video{background:var(--coral);color:var(--cream)}
+
+/* 二维码小卡 */
+.qr-inline{display:flex;align-items:center;gap:12px;margin-top:12px;background:#fff;border:1px solid var(--brown);padding:8px}
+.qr-inline .qr{width:66px;height:66px;background-size:contain;background-repeat:no-repeat;background-color:#fff;flex:none}
+.qr-inline span{font-family:var(--mono);font-size:10px;line-height:1.6}
+
+/* ===== 屏 6 · 课程作业贴纸墙 ===== */
+.collage{position:relative;height:100%;margin-top:10px}
+.sticker-card{
+  position:absolute;width:clamp(160px,19vw,270px);background:var(--cream);color:var(--brown);
+  border:2px solid var(--brown);padding:7px 7px 12px;box-shadow:5px 5px 0 rgba(34,20,9,.85);
+  transition:transform .25s;
+}
+.sticker-card:hover{transform:scale(1.06) rotate(0deg)!important;z-index:20}
+.sticker-card .sc-img{aspect-ratio:16/9;background-size:cover;background-position:center;border:1px solid var(--brown)}
+.sticker-card .sc-img.contain{background-size:contain;background-repeat:no-repeat;background-color:#EAF3EC}
+.sticker-card h4{font-family:var(--display);font-weight:900;font-size:14px;margin-top:9px;line-height:1.3}
+.sticker-card p{font-family:var(--mono);font-size:9.5px;margin-top:4px;opacity:.65}
+.sc-state{position:absolute;right:8px;top:8px;font-family:var(--mono);font-size:9px;background:var(--lime);padding:3px 7px;border-radius:999px}
+.sc-state.wip{background:var(--pink)}
+.sc-state.plan{background:var(--pink-soft)}
+.sc-state.pending{background:var(--cream);border:1px dashed var(--brown)}
+
+/* ===== 屏 7 · 剪报 ===== */
+.clip-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 42px;margin-top:22px}
+.clip-row{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px dashed rgba(34,20,9,.4)}
+.clip-row .cn{font-family:var(--mono);font-size:10px;opacity:.55;flex:none}
+.clip-row b{font-size:13.5px;line-height:1.5;font-weight:700}
+.clip-row i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;opacity:.55;margin-top:3px}
+.case-strip{margin-top:22px;background:var(--green);color:var(--cream);padding:16px 20px;border-left:5px solid var(--lime)}
+.case-strip b{font-family:var(--display);font-size:15px}
+.case-strip p{font-size:12px;line-height:1.7;margin-top:6px;opacity:.9}
+
+/* ===== 屏 8 · 关于 + 拍立得 ===== */
+.about-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw;height:100%;align-items:center}
+.polaroid{
+  background:#fff;padding:12px 12px 46px;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  transform:rotate(-6deg);width:clamp(220px,25vw,340px);
+}
+.polaroid .ph{aspect-ratio:3/4;background-size:contain;background-repeat:no-repeat;background-position:center bottom;background-color:#EAF3EC}
+.polaroid .cap-txt{font-family:var(--script);font-style:italic;font-size:19px;color:var(--brown);text-align:center;margin-top:14px}
+.about-copy .script{font-size:clamp(28px,4vw,58px);color:var(--pink);display:block}
+.about-copy .mega{font-size:clamp(30px,4.4vw,68px);margin-top:10px}
+.about-copy p{font-family:var(--script);font-size:clamp(15px,1.7vw,22px);line-height:1.7;margin-top:20px;opacity:.92}
+.edu-line{margin-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--lime)}
+
+/* ===== 屏 9 · 能力 + 经历 ===== */
+.cap-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;height:100%;align-items:center}
+.cap-list{background:var(--pink);color:var(--brown);padding:28px 32px;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.cap-list h3{font-family:var(--display);font-weight:900;font-size:22px;margin-bottom:12px}
+.cap-list li{font-size:13.5px;padding:8px 0;border-bottom:1px dashed rgba(34,20,9,.3);display:flex;justify-content:space-between;gap:12px}
+.cap-list li span{font-family:var(--mono);font-size:10px;opacity:.6}
+.tl-mini{margin-top:22px}
+.tl-mini li{display:flex;gap:16px;padding:7px 0;font-size:12.5px;border-bottom:1px dashed rgba(255,250,247,.22)}
+.tl-mini li span{font-family:var(--mono);font-size:10px;color:var(--lime);width:120px;flex:none}
+
+/* ===== 屏 10 · 联系 ===== */
+.contact-wrap{height:100%;display:flex;flex-direction:column;justify-content:center}
+.contact-wrap .mega{font-size:clamp(56px,11vw,180px);line-height:.86}
+.contact-wrap .script{font-size:clamp(20px,3vw,44px);color:var(--coral);margin-top:6px;display:block}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 40px;margin-top:36px;max-width:900px}
+.contact-grid a,.contact-grid div{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:2px dashed rgba(34,20,9,.35);font-size:15px}
+.contact-grid span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;width:72px;flex:none;opacity:.6}
+.avail-strip{margin-top:28px;background:var(--brown);color:var(--cream);padding:14px 20px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;max-width:900px}
+
+/* ===== 响应式：窄屏改纵向 ===== */
+@media (max-width:900px){
+  html,body{overflow:auto;height:auto}
+  .deck{flex-direction:column;width:100%;height:auto;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity}
+  .slide{flex:none;width:100%;height:auto;min-height:100vh;padding:76px 24px 84px}
+  .intro-wrap,.about-wrap,.cap-wrap{grid-template-columns:1fr;gap:28px;height:auto;min-height:calc(100vh - 160px)}
+  .intro-side{height:auto;min-height:220px}
+  .intro-bird{width:130px}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .clip-cols{grid-template-columns:1fr}
+  .collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .sticker-card{position:relative!important;width:100%!important;left:auto!important;top:auto!important;transform:none!important}
+  .birds{gap:8vw}
+  .stage-sub .big{font-size:clamp(40px,11vw,80px)}
+  .hud-dots{display:none}
+  .slide-num{right:24px;top:56px}
+}
+@media (max-width:560px){
+  .slide{padding:70px 18px 76px}
+  .work-grid,.contact-grid{grid-template-columns:1fr}
+  .collage{grid-template-columns:1fr}
+  .mega{font-size:clamp(34px,10vw,58px)}
+  .ticker-track{font-size:22px}
+  .ticker{height:58px}
+  .ask-choice{gap:12vw}
+  .hud-menu{right:14px;top:14px}
+  .hud-page{left:16px;bottom:16px}
+}
+
+/* ===== v4 细节修正：避免 HUD 与屏内元素打架 ===== */
+.slide-num{display:none}                 /* 左下 HUD 已有页码，屏内编号去掉，避免与右上标语重叠 */
+.bird{width:clamp(170px,21vw,290px)}    /* 舞台鸽子放大，贴近参考 */
+.hud-page{left:50%;transform:translateX(-50%);bottom:24px}
+.stage-foot{bottom:76px}                /* 与右下导航点分开 */
+.intro-bird{width:clamp(140px,17vw,250px)}
+
+/* ============================================================
+   v5 新增：贴纸名牌 / 作品网格 / 账号名片 / 海报墙 / 四列拍剪
+   ============================================================ */
+
+/* 首屏：贴纸式名牌，取代原来居中的裸大字 */
+.nameplate{
+  position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-3deg);
+  width:clamp(330px,40vw,540px);background:var(--cream);color:var(--brown);
+  border:3px solid var(--brown);box-shadow:12px 12px 0 rgba(34,20,9,.55);
+  padding:24px 30px 26px;z-index:5;
+}
+.np-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em;opacity:.6}
+.np-name{font-family:var(--display);font-weight:900;font-size:clamp(54px,6.6vw,96px);line-height:1.05;letter-spacing:.06em;margin-top:6px}
+.np-roman{font-family:var(--mono);font-size:11px;letter-spacing:.34em;margin-top:4px;opacity:.75}
+.np-line{height:10px;background:var(--lime);margin:16px 0 12px;border:2px solid var(--brown)}
+.np-script{font-family:var(--script);font-style:italic;font-size:clamp(15px,1.7vw,22px);opacity:.85}
+.np-star{position:absolute;width:52px;top:-26px;right:-22px;transform:rotate(18deg)}
+.np-hi{position:absolute;left:-46px;bottom:12px;font-family:var(--script);font-style:italic;font-size:34px;color:var(--pink);transform:rotate(-16deg);text-shadow:2px 2px 0 var(--brown)}
+@media (max-width:900px){.nameplate{width:min(86vw,460px);padding:20px 22px}.np-hi{left:-24px;font-size:26px}}
+
+/* 通用：可点击卡片 */
+.wx-card,.work-card,.sticker-card,.poster-item,.namecard{display:block;color:var(--brown)}
+.open-badge{
+  position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;
+  background:var(--lime);color:var(--brown);font-family:var(--mono);font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--brown);
+  transition:transform .2s;
+}
+a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
+
+/* 学校公众号 / 救灾：紧凑封面网格 */
+.wx-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px}
+.rel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:14px}
+.wx-card{
+  position:relative;background:#fff;border:2px solid var(--brown);
+  box-shadow:3px 3px 0 rgba(34,20,9,.75);transition:transform .2s;overflow:hidden;
+}
+.wx-card:hover{transform:translateY(-5px) rotate(-.7deg);z-index:5}
+.wx-cvr{aspect-ratio:440/187;background-size:cover;background-position:center;border-bottom:2px solid var(--brown)}
+.wx-txt{padding:8px 9px 26px}
+.wx-cat{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#2D6A4F;margin-bottom:4px}
+.wx-txt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;font-weight:700}
+.rel-card .wx-txt b{-webkit-line-clamp:3}
+.rel-card .wx-cvr{aspect-ratio:16/10}
+.wx-foot{margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;opacity:.65;text-align:center}
+
+/* SIACA 账号名片页 */
+.siaca-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;height:calc(100% - 110px)}
+.namecard{
+  background:#fff;color:var(--brown);border:3px solid var(--brown);
+  box-shadow:12px 12px 0 rgba(34,20,9,.5);padding:26px 28px 0;
+  transform:rotate(-1.5deg);transition:transform .25s;position:relative;
+}
+.namecard:hover{transform:rotate(0deg) translateY(-6px)}
+.nc-head{display:flex;gap:18px;align-items:center;border-bottom:2px dashed rgba(34,20,9,.35);padding-bottom:18px}
+.nc-logo{width:76px;height:76px;flex:none;border:2px solid var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(90deg,#2D6A4F 0 22%,#fff 22% 74%,#EC5D4F 74%);text-align:center}
+.nc-logo span{font-family:var(--display);font-weight:900;font-size:14px;color:var(--brown);background:rgba(255,255,255,.82);padding:1px 4px}
+.nc-logo i{font-family:var(--mono);font-size:5.6px;line-height:1.25;color:var(--brown);background:rgba(255,255,255,.82);padding:1px 3px;margin-top:2px}
+.nc-title b{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.4vw,34px);display:block}
+.nc-verified{font-size:11px;color:#2D6A4F;display:block;margin-top:4px}
+.nc-desc{font-size:13.5px;line-height:1.7;margin-top:16px}
+.nc-stats{display:flex;gap:26px;margin-top:14px;font-size:12px;opacity:.8}
+.nc-stats b{font-family:var(--display);font-size:20px;font-weight:900}
+.nc-link{font-family:var(--mono);font-size:10.5px;margin-top:14px;opacity:.6}
+.nc-cta{
+  margin:20px -28px 0;background:var(--lime);border-top:3px solid var(--brown);
+  padding:14px 28px;font-family:var(--display);font-weight:900;font-size:16px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.nc-cta span{font-size:22px}
+.siaca-copy .script{color:var(--cream);line-height:1.1}
+.siaca-copy p{font-size:14px;line-height:1.85;margin-top:22px;max-width:44ch}
+.siaca-case{margin-top:22px;background:var(--brown);color:var(--cream);padding:16px 18px;border-left:5px solid var(--lime)}
+.siaca-case b{font-family:var(--display);font-size:14px}
+.siaca-case p{font-size:12px;line-height:1.7;margin-top:6px;opacity:.9;max-width:none}
+.siaca-copy .eyebrow{display:block;margin-top:20px;color:var(--lime);font-size:10.5px}
+
+/* 老干妈六张海报墙 */
+.poster-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:10px}
+.poster-item{position:relative;background:#fff;border:2px solid var(--brown);padding:6px 6px 0;box-shadow:4px 4px 0 rgba(34,20,9,.65);transition:transform .22s}
+.poster-item:nth-child(odd){transform:rotate(-1.2deg)}
+.poster-item:nth-child(even){transform:rotate(1.2deg)}
+.poster-item:hover{transform:rotate(0deg) translateY(-7px) scale(1.02);z-index:6}
+.pi-img{aspect-ratio:300/418;background-size:cover;background-position:center top}
+.pi-cap{display:block;font-family:var(--mono);font-size:9.5px;text-align:center;padding:8px 2px;color:var(--brown)}
+
+/* 拍剪四列 */
+.work-grid.four{grid-template-columns:repeat(4,1fr);gap:16px}
+.work-grid.four .work-body h3{font-size:17px}
+.work-grid.four .work-body p{font-size:11.5px}
+.work-grid.four .qr-inline{padding:6px}
+.work-grid.four .qr-inline .qr{width:52px;height:52px}
+.work-grid.four .qr-inline span{font-size:9px}
+
+/* 人物：灰白半身形象照 */
+.polaroid.photo2 .ph{background-size:cover;background-position:center 18%;background-color:#E8E8E6}
+
+/* 响应式 */
+@media (max-width:1100px){
+  .wx-grid{grid-template-columns:repeat(4,1fr)}
+  .rel-grid{grid-template-columns:repeat(3,1fr)}
+  .poster-wall{grid-template-columns:repeat(3,1fr)}
+  .work-grid.four{grid-template-columns:repeat(2,1fr)}
+  .siaca-wrap{grid-template-columns:1fr;gap:26px;height:auto;align-content:center}
+}
+@media (max-width:900px){
+  .wx-grid{grid-template-columns:repeat(3,1fr)}
+  .rel-grid{grid-template-columns:repeat(2,1fr)}
+  .poster-wall{grid-template-columns:repeat(3,1fr)}
+  .work-grid.four{grid-template-columns:repeat(2,1fr)}
+  .siaca-wrap{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wx-grid,.rel-grid{grid-template-columns:repeat(2,1fr)}
+  .poster-wall{grid-template-columns:repeat(2,1fr)}
+  .work-grid.four{grid-template-columns:1fr}
+}
+
+
+/* ===== v5 自检修正 ===== */
+/* 深底屏上卡片文字固定为深棕，避免继承米白字落在白卡片上 */
+.wx-card,.work-card,.sticker-card,.poster-item{color:var(--brown)!important}
+.wx-txt b,.work-body p,.work-body h3,.wk-meta,.sticker-card h4,.sticker-card p{color:inherit}
+/* 学校公众号页：标题单行、卡片压紧，保证 13 张三行完整落在屏内 */
+.slide.wx-page .works-head{margin-bottom:14px}
+.slide.wx-page .works-head .mega{font-size:clamp(32px,4.6vw,66px);white-space:nowrap}
+.slide.wx-page .works-head .script{font-size:clamp(14px,1.7vw,23px);white-space:nowrap}
+.slide.wx-page .wx-grid{gap:10px}
+.slide.wx-page .wx-txt{padding:6px 8px 22px}
+.slide.wx-page .wx-txt b{font-size:11px;line-height:1.4}
+.slide.wx-page .wx-cvr{aspect-ratio:2.5/1}
+.slide.wx-page .wx-foot{margin-top:9px}
+
+
+/* 课程作业页：收小标题与贴纸，保证两排 7 张完整落在屏内 */
+.slide.cw-page .works-head{margin-bottom:6px}
+.slide.cw-page .works-head .mega{font-size:clamp(34px,5vw,72px)}
+.slide.cw-page .collage{height:calc(100% - 26px)}
+.slide.cw-page .sticker-card{width:clamp(148px,16.5vw,232px)}
+.slide.cw-page .sticker-card h4{font-size:12.5px;margin-top:7px}
+.slide.cw-page .sticker-card p{font-size:9px}
+
+/* 封面图：统一放 assets/covers/，相对路径引用 */
+.img-bili1{background-image:url(assets/covers/bili1.jpg)}
+.img-bili2{background-image:url(assets/covers/bili2.jpg)}
+.img-brandplan{background-image:url(assets/covers/brandplan.jpg)}
+.img-bushaoxin{background-image:url(assets/covers/bushaoxin.jpg)}
+.img-businessplan{background-image:url(assets/covers/businessplan.jpg)}
+.img-challengecup{background-image:url(assets/covers/challengecup.jpg)}
+.img-dingge{background-image:url(assets/covers/dingge.jpg)}
+.img-duanwu{background-image:url(assets/covers/duanwu.jpg)}
+.img-guard{background-image:url(assets/covers/guard.jpg)}
+.img-h5{background-image:url(assets/covers/h5.jpg)}
+.img-laoganma{background-image:url(assets/covers/laoganma.jpg)}
+.img-portrait{background-image:url(assets/covers/portrait.jpg)}
+.img-posters{background-image:url(assets/covers/posters.jpg)}
+.img-qr{background-image:url(assets/covers/qr.svg)}
+.img-rel1{background-image:url(assets/covers/rel1.jpg)}
+.img-rel2{background-image:url(assets/covers/rel2.jpg)}
+.img-rel3{background-image:url(assets/covers/rel3.jpg)}
+.img-rel4{background-image:url(assets/covers/rel4.jpg)}
+.img-rel5{background-image:url(assets/covers/rel5.jpg)}
+.img-research{background-image:url(assets/covers/research.jpg)}
+.img-sch1{background-image:url(assets/covers/sch1.jpg)}
+.img-sch10{background-image:url(assets/covers/sch10.jpg)}
+.img-sch2{background-image:url(assets/covers/sch2.jpg)}
+.img-sch3{background-image:url(assets/covers/sch3.jpg)}
+.img-sch4{background-image:url(assets/covers/sch4.jpg)}
+.img-sch5{background-image:url(assets/covers/sch5.jpg)}
+.img-sch6{background-image:url(assets/covers/sch6.jpg)}
+.img-sch7{background-image:url(assets/covers/sch7.jpg)}
+.img-sch8{background-image:url(assets/covers/sch8.jpg)}
+.img-sch9{background-image:url(assets/covers/sch9.jpg)}
+.img-shisi{background-image:url(assets/covers/shisi.jpg)}
+.img-siaca{background-image:url(assets/covers/siaca.jpg)}
+.img-slowtrain{background-image:url(assets/covers/slowtrain.jpg)}
+.img-new1{background-image:url(assets/covers/new1.jpg)}
+.img-new2{background-image:url(assets/covers/new2.jpg)}
+.img-new3{background-image:url(assets/covers/new3.jpg)}
+.img-new4{background-image:url(assets/covers/new4.jpg)}
+.img-new5{background-image:url(assets/covers/new5.jpg)}
+.img-lib1{background-image:url(assets/covers/lib1.jpg)}
+.img-bili3{background-image:url(assets/covers/bili3.jpg)}
+.img-portrait2{background-image:url(assets/covers/portrait2.jpg)}
+.img-idphoto{background-image:url(assets/covers/idphoto.jpg)}
+.img-p-label-1-weila{background-image:url(assets/covers/p-label-1-weila.jpg)}
+.img-p-label-2-zhongla{background-image:url(assets/covers/p-label-2-zhongla.jpg)}
+.img-p-label-3-tela{background-image:url(assets/covers/p-label-3-tela.jpg)}
+.img-p-scene-1-weila{background-image:url(assets/covers/p-scene-1-weila.jpg)}
+.img-p-scene-2-zhongla{background-image:url(assets/covers/p-scene-2-zhongla.jpg)}
+.img-p-scene-3-tela{background-image:url(assets/covers/p-scene-3-tela.jpg)}
+
+</style>
+
 </head>
 <body>
 
-  <div class="cursor-dot"  aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
-  <div class="progress"    aria-hidden="true"></div>
-  <div class="grain"       aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bird" viewBox="0 0 200 190">
+      <ellipse cx="100" cy="120" rx="70" ry="60" fill="#AFC8D6"/>
+      <path d="M42 108 Q18 96 12 128 Q34 138 52 132 Z" fill="#556B7B"/>
+      <path d="M158 108 Q182 96 188 128 Q166 138 148 132 Z" fill="#556B7B"/>
+      <circle cx="100" cy="66" r="35" fill="#8FA9BA"/>
+      <path d="M66 60 Q52 44 44 62 Q56 70 68 66 Z" fill="#3D5260"/>
+      <polygon points="132,64 172,70 133,78" fill="#EC5D4F"/>
+      <circle cx="116" cy="58" r="4.5" fill="#221409"/>
+      <polygon points="100,90 90,99 100,146 110,99" fill="#221409"/>
+      <path d="M84 176 l10 -14 M116 176 l-10 -14" stroke="#EC5D4F" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M70 178 q30 8 60 0" stroke="#EC5D4F" stroke-width="3" fill="none" opacity=".7"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 40 40">
+      <path d="M20 0 Q23 15 40 20 Q23 25 20 40 Q17 25 0 20 Q17 15 20 0Z" fill="#A6FF80"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 60 60">
+      <path d="M2 28 L58 4 L36 56 L27 36 Z" fill="#FFFAF7" stroke="#221409" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M27 36 L58 4" stroke="#221409" stroke-width="2" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
 
-  <!-- ===== 导航 ===== -->
-  <header class="site-header" id="header">
-    <a class="brand" href="#home" data-cursor="link">马仕瑾<span class="brand-dot">.</span></a>
-    <nav class="nav" aria-label="主导航">
-      <a href="#about"      data-cursor="link">简介</a>
-      <a href="#works"      data-cursor="link">作品</a>
-      <a href="#skills"     data-cursor="link">技能</a>
-      <a href="#experience" data-cursor="link">经历</a>
-      <a href="#contact"    data-cursor="link">联系</a>
-    </nav>
-    <button class="theme-btn" id="themeBtn" aria-label="切换主题" type="button" data-cursor="link">
-      <span class="theme-icon" aria-hidden="true"></span>
-    </button>
-  </header>
+<div class="hud-progress" id="hudProgress"></div>
+<div class="hud hud-brand">MSJ.</div>
+<div class="hud hud-menu">
+  <a class="cap" href="resume.html" target="_blank" rel="noopener">简历 ↗</a>
+  <button class="cap" id="menuBtn" type="button">MENU ≡</button>
+</div>
+<div class="hud hud-page" id="hudPage">01 / 14</div>
+<div class="hud hud-dots" id="hudDots"></div>
 
-  <main>
+<div class="menu-panel hidden" id="menuPanel">
+  <button class="cap menu-close" id="menuClose" type="button">CLOSE ×</button>
+  <h2>本期要目 / CONTENTS</h2>
+  <a href="#" data-go="0"><span>01</span>开场</a>
+  <a href="#" data-go="1"><span>02</span>关于我</a>
+  <a href="#" data-go="2"><span>03</span>本期要目</a>
+  <a href="#" data-go="3"><span>04</span>学校公众号</a>
+  <a href="#" data-go="4"><span>05</span>SIACA 名片</a>
+  <a href="#" data-go="5"><span>06</span>救灾协调会</a>
+  <a href="#" data-go="6"><span>07</span>数据叙事</a>
+  <a href="#" data-go="7"><span>08</span>内容策划</a>
+  <a href="#" data-go="8"><span>09</span>妈呀，好辣！</a>
+  <a href="#" data-go="9"><span>10</span>拍剪作品</a>
+  <a href="#" data-go="10"><span>11</span>课程作业</a>
+  <a href="#" data-go="11"><span>12</span>人物</a>
+  <a href="#" data-go="12"><span>13</span>能力与经历</a>
+  <a href="#" data-go="13"><span>14</span>通联</a>
+</div>
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow reveal" style="--d:0">
-          西南民族大学 · 新闻学本科 · 成都
-          <span class="status-dot" aria-label="在读中"></span>
-        </p>
-        <h1 class="hero-title">
-          <span class="line reveal" style="--d:1">内容<span class="accent">创作者</span></span>
-          <span class="line reveal" style="--d:2"><span class="ol">数据</span>叙事</span>
-        </h1>
-        <p class="hero-sub reveal" style="--d:3">
-          我是<strong>马仕瑾</strong>，新闻学在读。<br>
-          把数据变成故事，把想法变成页面。
-        </p>
-        <div class="hero-actions reveal" style="--d:4">
-          <a class="btn btn-primary" href="#works"   data-cursor="view">看看我做的</a>
-          <a class="btn btn-ghost"   href="#contact" data-cursor="link">认识一下</a>
-        </div>
-        <div class="hero-meta reveal" style="--d:5" aria-hidden="true">
-          <span>大一在读</span>
-          <span>共青团员</span>
-          <span>河北石家庄</span>
-          <span>19 岁</span>
-        </div>
-      </div>
+<main class="deck" id="deck">
 
-      <!-- 照片 + 悬浮徽章 -->
-      <div class="hero-visual">
-        <div class="photo-tilt" id="photoTilt">
-          <div class="photo-inner">
-            <img src="assets/photo_nobg.png" alt="马仕瑾" class="portrait">
-            <div class="photo-shine"></div>
-          </div>
-          <div class="float-badge f1" aria-hidden="true">📰 新闻学在读</div>
-          <div class="float-badge f2" aria-hidden="true">📊 数据可视化</div>
-          <div class="float-badge f3" aria-hidden="true">✦ AIGC 探索</div>
-          <div class="float-badge f4" aria-hidden="true">内容策划</div>
-          <div class="deco-ring"      aria-hidden="true"></div>
-        </div>
-      </div>
+<!-- 01 开场舞台 -->
+<section class="slide s-brown stage">
+  <div class="curtain">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="drape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4775C"/><stop offset="1" stop-color="#D8463B"/></linearGradient>
+        <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF3E9"/><stop offset="1" stop-color="#FBB9A0"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="1440" height="830" fill="url(#drape)"/>
+      <g stroke="#A82F27" stroke-width="5" fill="none" opacity=".26">
+        <path d="M90 70 Q70 420 96 830"/><path d="M210 70 Q190 420 216 830"/><path d="M330 70 Q310 420 336 830"/>
+        <path d="M450 70 Q430 420 456 830"/><path d="M570 70 Q550 420 576 830"/><path d="M690 70 Q670 420 696 830"/>
+        <path d="M810 70 Q790 420 816 830"/><path d="M930 70 Q910 420 936 830"/><path d="M1050 70 Q1030 420 1056 830"/>
+        <path d="M1170 70 Q1150 420 1176 830"/><path d="M1290 70 Q1270 420 1296 830"/><path d="M1410 70 Q1390 420 1416 830"/>
+      </g>
+      <g stroke="#FFB9A4" stroke-width="3" fill="none" opacity=".2">
+        <path d="M150 70 Q130 420 156 830"/><path d="M390 70 Q370 420 396 830"/><path d="M630 70 Q610 420 636 830"/>
+        <path d="M870 70 Q850 420 876 830"/><path d="M1110 70 Q1090 420 1116 830"/><path d="M1350 70 Q1330 420 1356 830"/>
+      </g>
+      <path d="M0 0 H1440 V78 Q1320 190 1200 78 Q1080 190 960 78 Q840 190 720 78 Q600 190 480 78 Q360 190 240 78 Q120 190 0 78 Z" fill="#FDADCA"/>
+      <path d="M0 0 H1440 V78 Q1320 190 1200 78 Q1080 190 960 78 Q840 190 720 78 Q600 190 480 78 Q360 190 240 78 Q120 190 0 78 Z" fill="none" stroke="#F48BA9" stroke-width="3" opacity=".7"/>
+      <path d="M0 60 Q110 300 60 830 L0 830 Z" fill="url(#side)"/>
+      <path d="M1440 60 Q1330 300 1380 830 L1440 830 Z" fill="url(#side)"/>
+      <rect x="0" y="830" width="1440" height="70" fill="#2E1C10"/>
+      <g stroke="#4A2E19" stroke-width="2" opacity=".6"><path d="M0 846 H1440"/><path d="M0 868 H1440"/><path d="M0 890 H1440"/></g>
+    </svg>
+  </div>
+  <div class="stage-title">MSJ.</div>
 
-      <a class="scroll-hint" href="#about" data-cursor="link" aria-label="向下滚动">SCROLL ↓</a>
-    </section>
+  <div class="nameplate">
+    <div class="np-top"><span>PORTFOLIO / 2026</span><span>NO. 001</span></div>
+    <div class="np-name">马仕瑾</div>
+    <div class="np-roman">M A &nbsp; S H I &nbsp; J I N</div>
+    <div class="np-line"></div>
+    <div class="np-script">selected works · 内容策划 / 数据叙事 / 影像</div>
+    <svg class="np-star"><use href="#star"/></svg>
+    <span class="np-hi">hi!</span>
+  </div>
 
-    <!-- ===== 跑马灯 ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>内容策划</span><i>✶</i><span>数据新闻</span><i>✶</i>
-        <span>公众号运营</span><i>✶</i><span>视觉设计</span><i>✶</i>
-        <span>AIGC 创作</span><i>✶</i><span>品牌策划</span><i>✶</i>
-        <span>数据可视化</span><i>✶</i><span>技术探索</span><i>✶</i>
-        <span>内容策划</span><i>✶</i><span>数据新闻</span><i>✶</i>
-        <span>公众号运营</span><i>✶</i><span>视觉设计</span><i>✶</i>
-        <span>AIGC 创作</span><i>✶</i><span>品牌策划</span><i>✶</i>
-        <span>数据可视化</span><i>✶</i><span>技术探索</span><i>✶</i>
-      </div>
+  <div class="birds"><svg class="bird"><use href="#bird"/></svg><svg class="bird"><use href="#bird"/></svg></div>
+  <svg class="star" style="width:30px;top:20%;left:13%"><use href="#star"/></svg>
+  <svg class="star" style="width:20px;top:32%;right:15%;transform:rotate(20deg)"><use href="#star"/></svg>
+  <a class="pill stage-scroll" href="#" data-go="1">SCROLL ↓</a>
+  <span class="stage-foot">成都 · 西南民族大学　/　2026.12</span>
+</section>
+
+<!-- 02 自我介绍 -->
+<section class="slide s-brown">
+  <div class="intro-wrap">
+    <div class="intro-title">
+      <span class="eyebrow rise">SELECTED WORKS · 2025 — 2026</span>
+      <h1 class="mega mega-cn rise" style="margin-top:20px">内容策划<br>数据叙事<br>影像</h1>
+      <span class="script rise">把复杂的东西讲清楚</span>
     </div>
+    <div class="intro-side">
+      <div class="oval intro-oval"></div>
+      <p class="intro-note rise">西南民族大学新闻学专业大二在读。在学校官方微信公众号做文字编辑，完成 30 余篇原创推文；也在课下做数据新闻、可视化 H5 和网页小游戏。</p>
+      <p class="intro-note rise" style="opacity:.65">写稿、排版、拍摄、做数据，一条链路自己走完。</p>
+      <div class="rise"><a class="pill" href="#" data-go="2">看看我做的 →</a></div>
+      <svg class="intro-bird rise"><use href="#bird"/></svg>
+    </div>
+  </div>
+  <div class="dash" style="position:absolute;left:72px;right:72px;bottom:74px"></div>
+</section>
 
+<!-- 03 跑马灯 + 本期要目 -->
+<section class="slide s-pink">
+  <div class="ticker"><div class="ticker-track">
+    <span>学校公众号</span><i>✳</i><span>SIACA</span><i>✳</i><span>救灾协调会</span><i>✳</i><span>守卫国门</span><i>✳</i><span>生发万象</span><i>✳</i><span>拍剪作品</span><i>✳</i>
+    <span>学校公众号</span><i>✳</i><span>SIACA</span><i>✳</i><span>救灾协调会</span><i>✳</i><span>守卫国门</span><i>✳</i><span>生发万象</span><i>✳</i><span>拍剪作品</span><i>✳</i>
+  </div></div>
+  <div class="ask-wrap">
+    <span class="eyebrow rise">本期要目 / CONTENTS</span>
+    <h2 class="mega mega-cn rise" style="margin-top:18px">这学期<br>做了什么？</h2>
+    <div class="ask-choice rise"><span class="script">公众号 03</span><span class="script">作品 03</span><span class="script">拍剪 04</span></div>
+    <p class="script rise" style="font-size:clamp(16px,2vw,26px);margin-top:28px;opacity:.8">先讲公众号，一屏一屏往下翻。</p>
+  </div>
+  <svg class="ask-bird"><use href="#bird"/></svg>
+  <svg class="star" style="width:26px;top:22%;right:26%"><use href="#star"/></svg>
+  <div class="dash" style="position:absolute;left:72px;right:72px;bottom:74px"></div>
+</section>
 
-    <!-- ===== 关于我 ===== -->
-    <section class="section about" id="about">
-      <div class="section-head">
-        <span class="sec-num">01</span>
-        <h2 class="sec-title reveal">关于我</h2>
+<!-- 04 学校公众号作品 -->
+<section class="slide s-cream wx-page">
+  <div class="works-head">
+    <div><span class="eyebrow">01 / 03　公众号作品</span><h2 class="mega rise">CAMPUS WECHAT</h2></div>
+    <span class="script">西南民族大学官微 · 新闻中心 · 图书馆</span>
+  </div>
+  <div class="wx-grid">
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/Io5PGO5iUDYQTdhaTKYhNg" target="_blank" rel="noopener"><div class="wx-cvr img-new1"></div><div class="wx-txt"><span class="wx-cat">NEW · 校园美食</span><b>南北家乡味儿统统「端」上民大餐桌，真香！</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/qG28PnW_BWK19Jo-eKGYfQ" target="_blank" rel="noopener"><div class="wx-cvr img-new2"></div><div class="wx-txt"><span class="wx-cat">NEW · 军训纪实</span><b>迷彩的十二时辰，解锁民大新生军训的一天</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/dHLREeVnYyX2bb-AS5mYJw" target="_blank" rel="noopener"><div class="wx-cvr img-new3"></div><div class="wx-txt"><span class="wx-cat">NEW · 节气</span><b>寒露｜秋色入行囊，民大再启程</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/S9gEHEtabI0tzBXQHcqKiw" target="_blank" rel="noopener"><div class="wx-cvr img-new4"></div><div class="wx-txt"><span class="wx-cat">NEW · 家书</span><b>致爸妈的一封家书，我在民大挺好的</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/E8VqmVnC4ejnkQqZGSyPWQ" target="_blank" rel="noopener"><div class="wx-cvr img-new5"></div><div class="wx-txt"><span class="wx-cat">NEW · 开学典礼</span><b>西南民族大学举行 2026 级新生开学典礼</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/43ZKQry_mjQaijEdWw_C0Q" target="_blank" rel="noopener"><div class="wx-cvr img-lib1"></div><div class="wx-txt"><span class="wx-cat">NEW · 图书馆</span><b>@2026 级新生，图书馆想把这些「宝藏服务」都告诉你</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/qTVfkAQglY11VDyLLE-4Eg" target="_blank" rel="noopener"><div class="wx-cvr img-sch1"></div><div class="wx-txt"><span class="wx-cat">毕业典礼报道</span><b>今朝礼成！愿 8614 名民大学子扶摇凌云、前路坦荡！</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/_ifo8GA-p_36IjrVgua5vQ" target="_blank" rel="noopener"><div class="wx-cvr img-sch2"></div><div class="wx-txt"><span class="wx-cat">国际报道</span><b>国际前沿｜国际人道工作者在关注什么？2026 日内瓦 HNPW 回顾</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/f63G9LRQ8adTgcot6vrmaw" target="_blank" rel="noopener"><div class="wx-cvr img-sch4"></div><div class="wx-txt"><span class="wx-cat">新闻报道</span><b>点赞！民大学子再登《人民日报》</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/ENkPAhn5MqrLT3OcC8eXIA" target="_blank" rel="noopener"><div class="wx-cvr img-sch6"></div><div class="wx-txt"><span class="wx-cat">校园人物</span><b>不止突破，这里有民大青春该有的模 Young！</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/2aEwjHTKOx9nFVDYs9FhqA" target="_blank" rel="noopener"><div class="wx-cvr img-sch7"></div><div class="wx-txt"><span class="wx-cat">图书馆 · 活动策划</span><b>2026 年 4·23 世界读书日｜「一骑绝尘·跨界阅读赛」</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/EVLgGlKjl5c_ymvQi7tTFw" target="_blank" rel="noopener"><div class="wx-cvr img-sch8"></div><div class="wx-txt"><span class="wx-cat">人文关怀</span><b>春天在民大，「她」在春天里</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/Gruq11Mt8QO1_6rvkg2vwQ" target="_blank" rel="noopener"><div class="wx-cvr img-sch9"></div><div class="wx-txt"><span class="wx-cat">图书馆 · 活动推广</span><b>春和景明，阅启新程｜图书馆邀你共赴书香之约</b></div><span class="open-badge">↗</span></a>
+  </div>
+  <div class="wx-foot">点任意一张，直接打开原文 ↗　·　本页 13 篇，标 NEW 的是这学期新做的</div>
+</section>
+
+<!-- 05 SIACA 账号名片 -->
+<section class="slide s-coral">
+  <div class="works-head">
+    <div><span class="eyebrow">02 / 03　公众号作品</span><h2 class="mega rise" style="color:var(--cream)">SIACA</h2></div>
+    <span class="script" style="color:var(--lime)">这个号，我主要负责运营</span>
+  </div>
+  <div class="siaca-wrap">
+    <a class="namecard rise" href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzY4MjMwMTg4MQ==&scene=124#wechat_redirect" target="_blank" rel="noopener">
+      <div class="nc-head">
+        <div class="nc-logo"><span>SIACA</span><i>Sino-International<br>Arts &amp; Culture Association</i></div>
+        <div class="nc-title"><b>SIACA中际艺文协</b><span class="nc-verified">上海焕野文化有限公司 ✓</span></div>
       </div>
-      <div class="about-grid">
-        <p class="about-lead reveal">
-          新闻学在读，在学校官媒担任编辑，同时研究
-          <strong>数据新闻</strong>、<strong>AIGC</strong> 与前沿技术。
-        </p>
-        <p class="about-body reveal">
-          在学校新闻中心参与过人物专访、赛事记录、文化节气策划等各类报道。
-          热衷于亲身参与、大胆尝试，对世界保持好奇与乐观。
-          有新闻理想，相信一篇好内容、一次好传播，都能为社会带来一点改变。
-        </p>
+      <p class="nc-desc">中国国际艺术与文化交流协会　探寻文化边界，共创艺术价值</p>
+      <div class="nc-stats"><span><b>47</b> 篇原创内容</span><span><b>四川</b></span></div>
+      <div class="nc-link">www.siaca.org.cn　·　contact@siaca.org</div>
+      <div class="nc-cta">打开公众号主页 <span>↗</span></div>
+    </a>
+    <div class="siaca-copy">
+      <span class="script rise" style="font-size:clamp(26px,3.4vw,50px);display:block">from 选题<br>to 成稿</span>
+      <p class="rise">SIACA 中国国际艺术文化交流协会公众号，我从 2026 年 7 月起以兼职志愿者身份参与运营，承担从选题、内容创作到成稿发布的全流程。</p>
+      <div class="siaca-case rise">
+        <b>宣发案例 · 2026 SIACA 艺术周</b>
+        <p>协会联合中华网，10 月 7—14 日。预热篇《艺术，正在发生一些新的事情。》留出问题，官宣篇公布一周主题。两篇推文由我编辑。</p>
       </div>
-      <ul class="edu reveal">
-        <li>
-          <span class="edu-school">西南民族大学</span>
-          <span class="edu-major">新闻学 · 本科 · 新闻传播学院（成都）</span>
-          <span class="edu-date">2025.09 — 2029.06</span>
-        </li>
+      <span class="eyebrow rise">2026.07 — 至今　·　兼职志愿者</span>
+    </div>
+  </div>
+  <svg class="star" style="width:34px;top:16%;right:9%"><use href="#star"/></svg>
+</section>
+
+<!-- 06 救灾协调会文章 -->
+<section class="slide s-brown">
+  <div class="works-head">
+    <div><span class="eyebrow">03 / 03　公众号作品</span><h2 class="mega rise" style="color:var(--lime)">RELIEF</h2></div>
+    <span class="script">基金会救灾协调会 · 公众号编辑</span>
+  </div>
+  <div class="rel-grid">
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/TE6CTA0PYxHq0otEGyDpDg" target="_blank" rel="noopener"><div class="wx-cvr img-rel1"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>IFRC《国家红会应急规划指南 2025》：应急预案全流程编制与落地指引</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/NgPkDBsww3VjKMoX2OCzFw" target="_blank" rel="noopener"><div class="wx-cvr img-rel2"></div><div class="wx-txt"><span class="wx-cat">案例分享</span><b>从热浪响应到系统韧性：泰米尔纳德邦热缓解战略的「降温」路线图</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/WUv25D3tdb3BtfnYeMNbAw" target="_blank" rel="noopener"><div class="wx-cvr img-rel3"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>厄尔尼诺事件应对：预先行动建议与备灾指南</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/Sp4nLATlVHPX4KtGH4J3DQ" target="_blank" rel="noopener"><div class="wx-cvr img-rel4"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>滑坡与泥石流多主体、分阶段防灾救灾指南</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/H6vc5v5_Xo0f42Yo9nYecQ" target="_blank" rel="noopener"><div class="wx-cvr img-rel5"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>防患于未然：多灾种早期预警系统的范式重构与实践路径</b></div><span class="open-badge">↗</span></a>
+  </div>
+  <div class="wx-foot">2026.04 — 至今　·　兼职志愿者 / 公众号编辑　·　点任意一张打开原文 ↗</div>
+</section>
+
+<!-- 07 数据叙事 -->
+<section class="slide s-lime">
+  <div class="works-head"><div><span class="eyebrow">精选 01　数据叙事</span><h2 class="mega rise">DATA STORIES</h2></div><span class="script">三条数据线索</span></div>
+  <div class="work-grid">
+    <a class="work-card rise" href="https://msj1122-jane.github.io/invasive-species-china/" target="_blank" rel="noopener">
+      <div class="work-cover img-guard"><span class="work-tag">成品 · 可体验</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>守卫国门 · 来者何物</h3><p>外来入侵物种非线性叙事数据新闻，含互动游戏与 3D 展示。从 iflora 等专业库爬取动物、植物全量条目并清洗入库。</p><div class="wk-meta">非线性叙事 · 互动游戏 · 打开作品 ↗</div></div>
+    </a>
+    <a class="work-card rise" href="https://msj1122-jane.github.io/datanews-dashboard/" target="_blank" rel="noopener">
+      <div class="work-cover contain img-h5"><span class="work-tag">成品</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>生发万象</h3><p>《光明日报》2004—2024 年生态文明报道 2000+ 条数据，10 页 5 章可视化 H5。用于毕业答辩与第十一届中国数据新闻大赛决赛。</p><div class="wk-meta">2000+ 条 · 10 页 5 章 · 打开作品 ↗</div></div>
+    </a>
+    <a class="work-card rise" href="assets/coursework/slowtrain.pdf" target="_blank" rel="noopener">
+      <div class="work-cover img-slowtrain"><span class="work-tag">创作中</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>时速 40 公里的承诺</h3><p>新成昆铁路复兴号 160 km/h 与老成昆线公益性慢火车约 40 km/h 的对照。开行 56 年、376 公里 25 站、覆盖 97 个乡镇。</p><div class="wk-meta">小组作业 · 查看策划案 ↗</div></div>
+    </a>
+  </div>
+  <div class="dash" style="margin-top:28px"></div>
+</section>
+
+<!-- 08 内容策划 -->
+<section class="slide s-pink">
+  <div class="works-head"><div><span class="eyebrow">精选 02　内容与策划</span><h2 class="mega rise">CONTENT</h2></div><span class="script">三件做出来的东西</span></div>
+  <div class="work-grid">
+    <a class="work-card rise" href="https://msj1122-jane.github.io/bu-shaoxin-xiaoguan/" target="_blank" rel="noopener">
+      <div class="work-cover img-bushaoxin"><span class="work-tag">可试玩</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>不烧心小馆</h3><p>像素风决策经营网页小游戏。玩家扮演早餐铺店主老周，28 个营业日里决定用什么油、什么料、卖什么价。策划、页面与交互全部独立开发。</p><div class="wk-meta">独立开发 · 打开游戏 ↗</div></div>
+    </a>
+    <a class="work-card rise" href="#" data-go="8">
+      <div class="work-cover img-posters"><span class="work-tag">六张海报</span><span class="open-badge">→</span></div>
+      <div class="work-body"><h3>妈呀，好辣！</h3><p>老干妈 2027 母亲节广告策划，把给妈妈的话按「微辣 / 中辣 / 特辣」分成三张平面海报，从品牌洞察一路推到传播投放。</p><div class="wk-meta">点开看六张成品海报 →</div></div>
+    </a>
+    <a class="work-card rise" href="assets/brand-plan.pdf" target="_blank" rel="noopener">
+      <div class="work-cover img-brandplan"><span class="work-tag">策划案</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>梨想生活，匠心守御</h3><p>柏舍梨匠品牌全案，2 万字。从市场与人群洞察出发，落到产品主张、视觉语气与传播节奏。</p><div class="wk-meta">品牌全案 · 查看 PDF ↗</div></div>
+    </a>
+  </div>
+  <div class="dash" style="margin-top:28px"></div>
+</section>
+
+<!-- 09 妈呀，好辣！六张海报 -->
+<section class="slide s-coral">
+  <div class="works-head">
+    <div><span class="eyebrow">广告成品　老干妈 · 母亲节</span><h2 class="mega rise" style="color:var(--cream)">妈呀，好辣！</h2></div>
+    <span class="script" style="color:var(--lime)">有点辣，但很有爱 · 六张海报 ↗</span>
+  </div>
+  <div class="poster-wall">
+    <a class="poster-item rise" href="assets/posters/scene-1-weila.jpg" target="_blank" rel="noopener"><div class="pi-img img-p-scene-1-weila"></div><span class="pi-cap">微辣 · 场景版</span></a>
+    <a class="poster-item rise" href="assets/posters/scene-2-zhongla.jpg" target="_blank" rel="noopener"><div class="pi-img img-p-scene-2-zhongla"></div><span class="pi-cap">中辣 · 场景版</span></a>
+    <a class="poster-item rise" href="assets/posters/scene-3-tela.jpg" target="_blank" rel="noopener"><div class="pi-img img-p-scene-3-tela"></div><span class="pi-cap">特辣 · 场景版</span></a>
+    <a class="poster-item rise" href="assets/posters/label-1-weila.jpg" target="_blank" rel="noopener"><div class="pi-img img-p-label-1-weila"></div><span class="pi-cap">微辣 · 瓶标头版</span></a>
+    <a class="poster-item rise" href="assets/posters/label-2-zhongla.jpg" target="_blank" rel="noopener"><div class="pi-img img-p-label-2-zhongla"></div><span class="pi-cap">中辣 · 瓶标头版</span></a>
+    <a class="poster-item rise" href="assets/posters/label-3-tela.jpg" target="_blank" rel="noopener"><div class="pi-img img-p-label-3-tela"></div><span class="pi-cap">特辣 · 瓶标头版</span></a>
+  </div>
+  <div class="wx-foot" style="color:var(--cream)">点任意一张打开原图 ↗</div>
+</section>
+
+<!-- 10 拍剪作品 -->
+<section class="slide s-green">
+  <div class="works-head"><div><span class="eyebrow">精选 03　拍摄与剪辑</span><h2 class="mega rise" style="color:var(--lime)">FILM</h2></div><span class="script" style="color:var(--pink)">四次举起机器</span></div>
+  <div class="work-grid four">
+    <a class="work-card rise" href="https://weixin.qq.com/sph/A1NJcTSlax" target="_blank" rel="noopener">
+      <div class="work-cover txt-cover tc-video">军训总结大会<span class="work-tag">参与拍摄</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>2026 级本科生军训总结大会</h3><p>2026 年 10 月 25 日，航空港校区。升旗仪式、军训科目展示与表彰，参与现场拍摄。</p><div class="qr-inline"><div class="qr img-qr"></div><span>微信扫码观看<br>或点击卡片打开视频号 ↗</span></div></div>
+    </a>
+    <a class="work-card rise" href="https://www.bilibili.com/video/BV1NKk4zGEdp/" target="_blank" rel="noopener">
+      <div class="work-cover img-bili1"><span class="work-tag">课程作业</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>摊前见烟火，指尖续春秋</h3><p>《摄像基础》课程作业。镜头对准摊前的一双手，把日复一日的手艺拍成一段短片。</p><div class="wk-meta">摄像基础 · B 站观看 ↗</div></div>
+    </a>
+    <a class="work-card rise" href="https://www.bilibili.com/video/BV1YDkxzpEvi/" target="_blank" rel="noopener">
+      <div class="work-cover img-bili2"><span class="work-tag">课程作业</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>「校园墙」里的灰色地带</h3><p>《专题新闻策划》课程作业。以校园匿名社交平台为样本，用案例复盘、多主体访谈呈现匿名舆论失控。</p><div class="wk-meta">专题新闻策划 · B 站观看 ↗</div></div>
+    </a>
+    <a class="work-card rise" href="https://www.bilibili.com/video/BV1dekhzBEEc/" target="_blank" rel="noopener">
+      <div class="work-cover img-bili3"><span class="work-tag">AIGC 课程作业</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>蹴 · 和</h3><p>《马克思主义新闻观》课程作业，AIGC 生成影像作品。上学期完成。</p><div class="wk-meta">马新观 · AIGC 视频 · B 站观看 ↗</div></div>
+    </a>
+  </div>
+  <div class="dash" style="margin-top:28px;opacity:.5"></div>
+</section>
+
+<!-- 11 课程作业贴纸墙 -->
+<section class="slide s-cream cw-page">
+  <div class="works-head"><div><span class="eyebrow">课程作业与策划</span><h2 class="mega rise">COURSEWORK</h2></div><span class="script" style="font-size:clamp(22px,3.2vw,46px)">点开看原件 ↗</span></div>
+  <div class="collage">
+    <a class="sticker-card rise" style="left:1%;top:2%;transform:rotate(-7deg)" href="assets/coursework/dingge.pdf" target="_blank" rel="noopener"><div class="sc-img contain img-dingge"><span class="sc-state">成品</span></div><h4>定格 · 毕业特刊</h4><p>新闻摄影 · 摄影/撰稿</p></a>
+    <a class="sticker-card rise" style="left:25%;top:11%;transform:rotate(5deg)" href="assets/coursework/laoganma.pdf" target="_blank" rel="noopener"><div class="sc-img img-posters"><span class="sc-state">成品</span></div><h4>妈呀，好辣！三张海报</h4><p>平面广告 · 微辣/中辣/特辣</p></a>
+    <a class="sticker-card rise" style="left:49%;top:1%;transform:rotate(-4deg)" href="assets/coursework/duanwu.pdf" target="_blank" rel="noopener"><div class="sc-img img-duanwu"><span class="sc-state plan">策划案</span></div><h4>寻找失落的楚辞浪漫</h4><p>秭归端午活态传承 · 22 页</p></a>
+    <a class="sticker-card rise" style="left:73%;top:12%;transform:rotate(8deg)" href="assets/coursework/shisi.pdf" target="_blank" rel="noopener"><div class="sc-img img-shisi"><span class="sc-state pending">成品待出</span></div><h4>从「东跑西跑」到「等单就办」</h4><p>新闻采写 · 24 页</p></a>
+    <a class="sticker-card rise" style="left:6%;top:48%;transform:rotate(6deg)" href="assets/coursework/slowtrain.pdf" target="_blank" rel="noopener"><div class="sc-img img-slowtrain"><span class="sc-state wip">创作中</span></div><h4>时速 40 公里的承诺</h4><p>数据新闻策划 · 29 页</p></a>
+    <a class="sticker-card rise" style="left:37%;top:50%;transform:rotate(-6deg)" href="assets/coursework/bushaoxin.pdf" target="_blank" rel="noopener"><div class="sc-img img-bushaoxin"><span class="sc-state wip">初步成果</span></div><h4>不烧心小馆策划</h4><p>新闻互动游戏 · 42 页</p></a>
+    <a class="sticker-card rise" style="left:68%;top:47%;transform:rotate(4deg)" href="assets/challenge-cup.pdf" target="_blank" rel="noopener"><div class="sc-img img-challengecup"><span class="sc-state plan">答辩 PPT</span></div><h4>橙意秭归</h4><p>挑战杯校级三等奖</p></a>
+  </div>
+  <svg class="star" style="width:26px;top:44%;left:33%"><use href="#star"/></svg>
+  <svg class="star" style="width:18px;top:76%;right:4%;transform:rotate(25deg)"><use href="#star"/></svg>
+</section>
+
+<!-- 12 人物（换成灰白半身形象照） -->
+<section class="slide s-brown">
+  <div class="about-wrap">
+    <div class="rise"><div class="polaroid photo2"><div class="ph img-portrait2"></div><div class="cap-txt">仕瑾 · 成都</div></div></div>
+    <div class="about-copy">
+      <span class="eyebrow rise">HI, THERE</span>
+      <span class="script rise">Hi, I'm 仕瑾</span>
+      <h2 class="mega mega-cn rise">新闻学 · 大二</h2>
+      <p class="rise">在学校新闻中心、SIACA 协会与基金会救灾协调会做兼职志愿者与公众号编辑，也在长城新媒体跟随记者老师跑过现场。相信一篇好内容、一次好传播，都能带来一点改变。</p>
+      <div class="edu-line rise">西南民族大学　|　新闻学专业 · 2025 级　|　2025.09 — 2029.06 · 成都</div>
+      <div class="rise" style="margin-top:26px"><a class="pill pill-pink" href="#" data-go="12">能力与经历 →</a></div>
+    </div>
+  </div>
+  <div class="dash" style="position:absolute;left:72px;right:72px;bottom:74px"></div>
+</section>
+
+<!-- 13 能力与经历 -->
+<section class="slide s-green">
+  <div class="cap-wrap">
+    <div class="rise">
+      <span class="eyebrow">WHAT I DO</span>
+      <h2 class="mega" style="color:var(--lime);margin-top:16px">WHAT<br>I DO</h2>
+      <ul class="tl-mini">
+        <li><span>2025.10 — 至今</span>新闻中心 · 文字编辑，30 余篇原创推文</li>
+        <li><span>2026.07 — 至今</span>SIACA 协会 · 公众号全流程</li>
+        <li><span>2026.04 — 至今</span>基金会救灾协调会 · 公众号编辑</li>
+        <li><span>2026.07 — 08</span>长城新媒体 · 跟随记者跑现场</li>
+        <li><span>2026.10</span>小迪道中华工作室 · 军训拍摄</li>
       </ul>
-    </section>
+      <p style="font-family:var(--mono);font-size:10.5px;margin-top:18px;opacity:.65">校级二等奖学金　·　挑战杯校级三等奖　·　第十一届中国数据新闻大赛决赛</p>
+    </div>
+    <div class="cap-list rise">
+      <h3>能力清单</h3>
+      <ul>
+        <li>内容策划与文案<span>选题 / 特稿 / 通稿</span></li>
+        <li>公众号运营<span>后台 / 排版 / 分发</span></li>
+        <li>影像拍摄与剪辑<span>Pocket 4 / 微单 / PR</span></li>
+        <li>数据与可视化<span>爬虫 / Excel / H5</span></li>
+        <li>AIGC 应用<span>提示词 / 人机协同</span></li>
+        <li>网页与交互<span>可视化 H5 / 小游戏</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <!-- ===== 作品 ===== -->
-    <section class="section works" id="works">
-      <div class="section-head">
-        <span class="sec-num">02</span>
-        <h2 class="sec-title reveal">作品 <em>Works</em></h2>
-      </div>
+<!-- 14 通联 -->
+<section class="slide s-lime">
+  <div class="contact-wrap">
+    <span class="eyebrow rise">来信必复 / GET IN TOUCH</span>
+    <h2 class="mega rise">LET'S TALK.</h2>
+    <span class="script rise">正在找成都地区的媒体 / 编辑 / 内容运营实习</span>
+    <div class="contact-grid rise">
+      <a href="tel:18631123769"><span>电话</span>186 3112 3769</a>
+      <a href="mailto:18631123769@163.com"><span>邮箱</span>18631123769@163.com</a>
+      <a href="https://github.com/Msj1122-Jane" target="_blank" rel="noopener"><span>GitHub</span>github.com/Msj1122-Jane ↗</a>
+      <a href="resume.html" target="_blank" rel="noopener"><span>简历</span>在线简历 · 可打印 ↗</a>
+      <a href="mailto:18631123769@163.com"><span>作品原件</span>课程策划案 PDF 可来信索取 ↗</a>
+      <a href="#" data-go="0"><span>回到开场</span>MSJ. ↑</a>
+    </div>
+    <div class="avail-strip rise">2027.01 — 2027.03 可实习 3 个月　·　每周 5 天　·　2027.01.05 可到岗　·　可接受异地 / 线上</div>
+  </div>
+  <svg class="star" style="width:38px;top:18%;right:14%"><use href="#star"/></svg>
+  <svg class="bird" style="position:absolute;width:130px;right:8%;bottom:9%;opacity:.9"><use href="#bird"/></svg>
+</section>
 
-      <!-- 公众号推文 -->
-      <div class="works-block">
-        <p class="works-label reveal">公众号推文</p>
-        <ul class="article-list">
+</main>
 
-          <li class="article-row reveal" style="--c:var(--accent)">
-            <a href="https://mp.weixin.qq.com/s/Qd2PYDWN5t87Nx8ASRXeYA" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">01</span>
-              <span class="a-main">
-                <span class="a-title">全员上岸！一间宿舍的四种逐梦姿态</span>
-                <span class="a-tags"><i>公众号专题</i><i>西南民族大学新闻中心</i></span>
-              </span>
-              <span class="a-metric">阅读 3万+</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+<script>
+/* 马仕瑾 · 作品集 v4 · 横向翻页交互（复刻 Readymag 节奏） */
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.getElementById('hudDots');
+  var page = document.getElementById('hudPage');
+  var bar = document.getElementById('hudProgress');
+  var menu = document.getElementById('menuPanel');
+  if (!deck || !slides.length) return;
 
-          <li class="article-row reveal" style="--c:var(--accent-2)">
-            <a href="https://mp.weixin.qq.com/s/qTVfkAQglY11VDyLLE-4Eg" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">02</span>
-              <span class="a-main">
-                <span class="a-title">今朝礼成！愿 8614 名民大学子扶摇凌云、前路坦荡！</span>
-                <span class="a-tags"><i>毕业典礼报道</i><i>西南民族大学新闻中心</i></span>
-              </span>
-              <span class="a-metric">大型活动</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  var total = slides.length;
+  var current = 0;
+  var lock = false;
+  var mobile = function () { return window.matchMedia('(max-width:900px)').matches; };
 
-          <li class="article-row reveal" style="--c:var(--accent)">
-            <a href="https://mp.weixin.qq.com/s/_ifo8GA-p_36IjrVgua5vQ" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">03</span>
-              <span class="a-main">
-                <span class="a-title">国际前沿｜国际人道工作者在关注什么？2026 日内瓦 HNPW 回顾</span>
-                <span class="a-tags"><i>国际报道</i><i>成都合众公益发展中心</i></span>
-              </span>
-              <span class="a-metric">国际视野</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  /* 导航点 */
+  slides.forEach(function (_, i) {
+    var b = document.createElement('b');
+    b.title = '第 ' + (i + 1) + ' 屏';
+    b.addEventListener('click', function () { go(i); });
+    dots.appendChild(b);
+  });
+  var dotEls = Array.prototype.slice.call(dots.children);
 
-          <li class="article-row reveal" style="--c:var(--accent)">
-            <a href="https://mp.weixin.qq.com/s/iREqD43W7jOIJkPy2n4nXw" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">04</span>
-              <span class="a-main">
-                <span class="a-title">曾素君：坚持用真诚传递真善美</span>
-                <span class="a-tags"><i>人物专访</i><i>新闻中心</i></span>
-              </span>
-              <span class="a-metric">人物特稿</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-          <li class="article-row reveal" style="--c:var(--accent-2)">
-            <a href="https://mp.weixin.qq.com/s/f63G9LRQ8adTgcot6vrmaw" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">05</span>
-              <span class="a-main">
-                <span class="a-title">点赞！民大学子再登《人民日报》</span>
-                <span class="a-tags"><i>新闻报道</i><i>新闻中心</i></span>
-              </span>
-              <span class="a-metric">人民日报转载</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  function sync(i) {
+    current = Math.max(0, Math.min(total - 1, i));
+    dotEls.forEach(function (d, k) { d.classList.toggle('on', k === current); });
+    if (page) page.textContent = pad(current + 1) + ' / ' + pad(total);
+    if (bar) bar.style.width = ((current + 1) / total * 100) + '%';
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === current); });
+    var h = '#p' + (current + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
 
-          <li class="article-row reveal" style="--c:var(--accent)">
-            <a href="https://mp.weixin.qq.com/s/GlgtLipS-DDccQVNwy72kA" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">06</span>
-              <span class="a-main">
-                <span class="a-title">迎新春·话年俗｜小年启程，民大人的五重年味正在派送</span>
-                <span class="a-tags"><i>文化节气</i><i>图书馆公众号</i></span>
-              </span>
-              <span class="a-metric">节气创意</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (mobile()) {
+      slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      deck.scrollTo({ left: i * deck.clientWidth, behavior: 'smooth' });
+    }
+    sync(i);
+  }
+  window.goSlide = go;
 
-          <li class="article-row reveal" style="--c:var(--accent-2)">
-            <a href="https://mp.weixin.qq.com/s/ENkPAhn5MqrLT3OcC8eXIA" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">07</span>
-              <span class="a-main">
-                <span class="a-title">不止突破，这里有民大青春该有的模"Young"！</span>
-                <span class="a-tags"><i>校园人物</i><i>新闻中心</i></span>
-              </span>
-              <span class="a-metric">青春叙事</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  /* 滚轮：一次一屏，带节流 */
+  deck.addEventListener('wheel', function (e) {
+    if (mobile()) return;
+    e.preventDefault();
+    if (lock) return;
+    var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(d) < 4) return;
+    lock = true;
+    go(current + (d > 0 ? 1 : -1));
+    setTimeout(function () { lock = false; }, 720);
+  }, { passive: false });
 
-          <li class="article-row reveal" style="--c:var(--accent)">
-            <a href="https://mp.weixin.qq.com/s/2aEwjHTKOx9nFVDYs9FhqA" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">08</span>
-              <span class="a-main">
-                <span class="a-title">2026 年 4·23 世界读书日｜"一骑绝尘·跨界阅读赛"</span>
-                <span class="a-tags"><i>活动策划</i><i>图书馆公众号</i></span>
-              </span>
-              <span class="a-metric">创意活动</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  /* 键盘 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+    else if (e.key === 'Escape') { closeMenu(); }
+  });
 
-          <li class="article-row reveal" style="--c:var(--accent-2)">
-            <a href="https://mp.weixin.qq.com/s/EVLgGlKjl5c_ymvQi7tTFw" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">09</span>
-              <span class="a-main">
-                <span class="a-title">春天在民大，"她"在春天里</span>
-                <span class="a-tags"><i>人文关怀</i><i>新闻中心</i></span>
-              </span>
-              <span class="a-metric">主题策划</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  /* 滚动同步（触控板 / 拖拽 / 移动端纵向） */
+  var ticking = false;
+  deck.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var i = mobile()
+        ? Math.round(deck.scrollTop / (slides[0].offsetHeight || 1))
+        : Math.round(deck.scrollLeft / (deck.clientWidth || 1));
+      if (i !== current) sync(i);
+      ticking = false;
+    });
+  }, { passive: true });
 
-          <li class="article-row reveal" style="--c:var(--accent)">
-            <a href="https://mp.weixin.qq.com/s/Gruq11Mt8QO1_6rvkg2vwQ" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">10</span>
-              <span class="a-main">
-                <span class="a-title">春和景明，阅启新程｜图书馆邀你共赴书香之约</span>
-                <span class="a-tags"><i>活动推广</i><i>图书馆公众号</i></span>
-              </span>
-              <span class="a-metric">活动推广</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  /* 菜单 */
+  function openMenu() { menu.classList.remove('hidden'); }
+  function closeMenu() { menu.classList.add('hidden'); }
+  var menuBtn = document.getElementById('menuBtn');
+  if (menuBtn) menuBtn.addEventListener('click', openMenu);
+  var menuClose = document.getElementById('menuClose');
+  if (menuClose) menuClose.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a[data-go]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      closeMenu();
+      setTimeout(function () { go(parseInt(a.dataset.go, 10)); }, 60);
+    });
+  });
 
-          <li class="article-row reveal" style="--c:var(--accent-2)">
-            <a href="https://mp.weixin.qq.com/s/ut6tBtrxwqU_Hux-l5mOpQ" target="_blank" rel="noopener" data-cursor="view">
-              <span class="a-idx">11</span>
-              <span class="a-main">
-                <span class="a-title">开考！</span>
-                <span class="a-tags"><i>校园资讯</i><i>新闻中心</i></span>
-              </span>
-              <span class="a-metric">校园报道</span>
-              <span class="a-arrow">↗</span>
-            </a>
-          </li>
+  /* hash 直达 */
+  var m = location.hash.match(/^#p(\d+)$/);
+  var start = m ? Math.max(0, Math.min(total - 1, parseInt(m[1], 10) - 1)) : 0;
 
-        </ul>
-      </div><!-- /公众号推文 -->
+  /* 初始化 */
+  sync(start);
+  window.addEventListener('load', function () {
+    if (start > 0) go(start);
+    else slides[0].classList.add('active');
+  });
+  /* 无 load 兜底 */
+  setTimeout(function () { slides[start].classList.add('active'); }, 300);
+})();
 
-      <!-- 项目作品 -->
-      <div class="works-block">
-        <p class="works-label reveal">项目作品</p>
-        <div class="project-grid">
-
-          <!-- 数据新闻大赛指挥平台 -->
-          <article class="project-card reveal" style="--card-idx:0">
-            <div class="card-tilt-inner">
-              <div class="card-cover cover-datanews">
-                <div class="cover-text-bg" aria-hidden="true">数据<br>新闻</div>
-                <div class="card-shine"></div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span>Web 开发</span><span>团队协作</span><span>数据新闻大赛</span>
-                </div>
-                <h3>战队协作指挥平台<small>第十一届中国数据新闻大赛</small></h3>
-                <p>为参赛团队搭建的协作平台，包含赛事要求、往期作品、任务进度、AI 工作台等功能模块。</p>
-                <div class="card-action">
-                  <a href="https://msj1122-jane.github.io/datanews-dashboard/" target="_blank" rel="noopener" class="card-btn" data-cursor="link">访问网站 ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 生发万象 H5 -->
-          <article class="project-card reveal" style="--card-idx:1">
-            <div class="card-tilt-inner">
-              <div class="card-cover cover-h5">
-                <img src="assets/h5-cover.png" alt="生发万象数据新闻H5封面">
-                <div class="card-shine"></div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span>数据新闻</span><span>易企秀 H5</span><span>决赛第三名</span>
-                </div>
-                <h3>生发万象 · 数据叙事 H5<small>主流媒体生态文明报道数据库</small></h3>
-                <p>《光明日报》2004—2024 年生态文明报道，2000+ 条数据可视化呈现。</p>
-                <div class="card-action">
-                  <a href="assets/h5-cover.png" target="_blank" rel="noopener" class="card-btn" data-cursor="link">查看二维码海报 · 手机扫码体验 ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 柏舍梨匠 -->
-          <article class="project-card reveal" style="--card-idx:1">
-            <div class="card-tilt-inner">
-              <div class="card-cover cover-brand">
-                <div class="cover-text-bg" aria-hidden="true">品牌<br>全案</div>
-                <div class="card-shine"></div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span>品牌策划</span><span>核心文案</span><span>AIGC 视觉</span>
-                </div>
-                <h3>梨想生活，匠心守御<small>柏舍梨匠品牌策划案</small></h3>
-                <p>2 万字品牌焕新全案，统筹策划与文案输出，AIGC 辅助视觉呈现，提效 30%。</p>
-                <div class="card-action card-action--row">
-                  <a href="assets/brand-plan.pdf" target="_blank" rel="noopener" class="card-btn" data-cursor="link">查看策划案 ↗</a>
-                  <a href="assets/brand-plan.pdf" download="柏舍梨匠品牌策划案.pdf" class="card-btn card-btn--ghost" data-cursor="link">下载 PDF ↓</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 民族风穿搭调研 -->
-          <article class="project-card reveal" style="--card-idx:2">
-            <div class="card-tilt-inner">
-              <div class="card-cover cover-research">
-                <div class="cover-text-bg" aria-hidden="true">学术<br>研究</div>
-                <div class="card-shine"></div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span>学术研究</span><span>数据分析</span><span>共同体意识</span>
-                </div>
-                <h3>民族风穿搭的共同体意识传播调研</h3>
-                <p>社交媒体视域下民族风穿搭的共同体意识传播研究，多源数据分析。</p>
-                <div class="card-action card-action--row">
-                  <a href="assets/research.pdf" target="_blank" rel="noopener" class="card-btn" data-cursor="link">查看报告 ↗</a>
-                  <a href="assets/research.pdf" download="民族风穿搭传播调研.pdf" class="card-btn card-btn--ghost" data-cursor="link">下载 PDF ↓</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 橙意秭归 -->
-          <article class="project-card reveal" style="--card-idx:3">
-            <div class="card-tilt-inner">
-              <div class="card-cover cover-orange">
-                <div class="cover-text-bg" aria-hidden="true">挑战<br>杯</div>
-                <div class="card-shine"></div>
-              </div>
-              <div class="card-body">
-                <div class="card-tags">
-                  <span>商业计划书</span><span>IP 化运营</span><span>校级三等奖</span>
-                </div>
-                <h3>橙意秭归<small>秭归脐橙 IP 盲盒农商项目</small></h3>
-                <p>新消费与文化创意赛道，秭归脐橙全流程 IP 盲盒文创农商计划，挑战杯校级三等奖。</p>
-                <div class="card-action card-action--row">
-                  <a href="assets/challenge-cup.pdf" target="_blank" rel="noopener" class="card-btn" data-cursor="link">答辩 PPT ↗</a>
-                  <a href="assets/business-plan.pdf" target="_blank" rel="noopener" class="card-btn" data-cursor="link">商业计划书 ↗</a>
-                  <a href="assets/business-plan.pdf" download="橙意秭归-商业计划书.pdf" class="card-btn card-btn--ghost" data-cursor="link">下载 ↓</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div><!-- /项目作品 -->
-
-    </section>
-
-    <!-- ===== 技能 ===== -->
-    <section class="section skills" id="skills">
-      <div class="section-head">
-        <span class="sec-num">03</span>
-        <h2 class="sec-title reveal">专业技能</h2>
-      </div>
-      <div class="skill-grid">
-        <article class="skill-card reveal" data-cursor="card">
-          <header><span class="skill-idx">A</span><h3>内容策划</h3></header>
-          <ul>
-            <li>新媒体选题策划与热点追踪，独立撰写品牌策划案、新闻专题及营销软文</li>
-            <li>微信公众号后台 + 135 编辑器 / 秀米排版与内容发布</li>
-          </ul>
-        </article>
-        <article class="skill-card reveal" data-cursor="card">
-          <header><span class="skill-idx">B</span><h3>视觉设计</h3></header>
-          <ul>
-            <li>Photoshop 图像处理与视觉设计</li>
-            <li>PR / 剪映 基础剪辑与特效制作</li>
-          </ul>
-        </article>
-        <article class="skill-card reveal" data-cursor="card">
-          <header><span class="skill-idx">C</span><h3>数据分析</h3></header>
-          <ul>
-            <li>多源数据采集、清洗与结构化处理</li>
-            <li>数据可视化呈现，具备数据新闻叙事思维</li>
-          </ul>
-        </article>
-        <article class="skill-card reveal" data-cursor="card">
-          <header><span class="skill-idx">D</span><h3>AI 应用</h3></header>
-          <ul>
-            <li>提示词工程，AIGC 工具生成图文音视频素材</li>
-            <li>HTML / CSS / JS 搭建 H5 交互页面与网页</li>
-            <li>智能体开发，工作流自动化</li>
-          </ul>
-        </article>
-        <article class="skill-card reveal" data-cursor="card">
-          <header><span class="skill-idx">E</span><h3>办公协作</h3></header>
-          <ul>
-            <li>Office 文档排版、数据报表与演示</li>
-            <li>多任务并行、团队沟通与项目协调</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== 经历 ===== -->
-    <section class="section experience" id="experience">
-      <div class="section-head">
-        <span class="sec-num">04</span>
-        <h2 class="sec-title reveal">经历</h2>
-      </div>
-      <ol class="timeline">
-        <li class="t-item reveal">
-          <div class="t-date">2025.10 — 2026.06</div>
-          <div class="t-body">
-            <h3>西南民族大学新闻中心 <span class="t-role">微信团队 · 文字编辑</span></h3>
-            <p>参与学校及图书馆公众号选题策划，累计撰写并发表原创推文 <b>20+ 篇</b>。策划《全员上岸！一间宿舍的四种逐梦姿态》专题，实现单篇阅读量 <b>3 万+</b>，显著提升账号活跃度与转发率。</p>
-          </div>
-        </li>
-        <li class="t-item reveal">
-          <div class="t-date">2025.10 — 2026.06</div>
-          <div class="t-body">
-            <h3>西南民族大学创新创业联合会 <span class="t-role">创新中心 · 干事</span></h3>
-            <p>参与 5 场规模超 200 人的双创赛事，协调场地、物料及人员分工；完成 <b>100+ 个</b>创新创业项目的材料审核。</p>
-          </div>
-        </li>
-        <li class="t-item reveal">
-          <div class="t-date">2026.05 — 2026.06</div>
-          <div class="t-body">
-            <h3>成都合众公益发展中心 <span class="t-role">传播志愿者</span></h3>
-            <p>负责公益机构公众号内容运维，通过优化标题与封面图，使单篇推文平均阅读量提升 <b>20%</b>，扩大公益项目社会影响力。</p>
-          </div>
-        </li>
-        <li class="t-item reveal">
-          <div class="t-date">2025.09 — 2026.06</div>
-          <div class="t-body">
-            <h3>班级宣传委员</h3>
-            <p>策划并执行 3 场主题团日活动，活动参与度 <b>98%</b>；负责 2 场校级班会的影像记录与新闻稿撰写，稿件被学院官方公众号录用。</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ===== 联系 ===== -->
-    <section class="contact" id="contact">
-      <div class="contact-inner">
-        <p class="eyebrow reveal">Get in touch</p>
-        <h2 class="contact-title reveal">相信每次连接都有意义，<br>欢迎来认识一下。</h2>
-        <div class="contact-links reveal">
-          <a href="tel:18631123769" class="c-link" data-cursor="link">
-            <span class="c-label">电话</span>
-            <span class="c-value">186 3112 3769</span>
-          </a>
-          <a href="mailto:18631123769@163.com" class="c-link" data-cursor="link">
-            <span class="c-label">邮箱</span>
-            <span class="c-value">18631123769@163.com</span>
-          </a>
-          <a href="assets/resume.pdf" download="马仕瑾简历.pdf" class="c-link" data-cursor="link">
-            <span class="c-label">简历</span>
-            <span class="c-value">下载 PDF 简历 ↓</span>
-          </a>
-          <a href="https://github.com/Msj1122-Jane/portfolio" target="_blank" rel="noopener" class="c-link" data-cursor="link">
-            <span class="c-label">GitHub</span>
-            <span class="c-value">github.com/Msj1122-Jane</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <span>© 2026 马仕瑾</span>
-    <span>新闻学在读 · 内容创作 · 技术探索</span>
-  </footer>
-
-  <script src="script.js"></script>
+</script>
+<script>
+document.querySelectorAll('.slide [data-go]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var i = parseInt(a.getAttribute('data-go'), 10);
+    if (window.goSlide) window.goSlide(i);
+  });
+});
+</script>
 </body>
 </html>
