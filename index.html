@@ -474,7 +474,7 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .slide.wx-page .wx-txt{padding:6px 8px 22px}
 .slide.wx-page .wx-txt b{font-size:11px;line-height:1.4}
 .slide.wx-page .wx-cvr{aspect-ratio:2.5/1}
-.slide.wx-page .wx-foot{margin-top:9px}
+.slide.wx-page .wx-foot{margin-top:14px}
 
 
 /* 课程作业页：收小标题与贴纸，保证两排 7 张完整落在屏内 */
@@ -484,6 +484,96 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .slide.cw-page .sticker-card{width:clamp(148px,16.5vw,232px)}
 .slide.cw-page .sticker-card h4{font-size:12.5px;margin-top:7px}
 .slide.cw-page .sticker-card p{font-size:9px}
+
+/* ============================================================
+   v6：学校页 12 篇 / 救灾页 9 篇 / SIACA 加 4 篇文章
+   ============================================================ */
+
+/* 学校公众号：12 篇改 4 列 × 3 行，正好铺满 */
+.slide.wx-page .wx-grid{grid-template-columns:repeat(4,1fr)}
+.slide.wx-page .wx-cvr{aspect-ratio:3/1}
+.slide.wx-page .wx-txt{padding:6px 9px 22px}
+
+/* 救灾协调会：9 篇 = 5 + 4，第二行居中 */
+.slide.rel-page .rel-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:12px;margin-top:10px;
+}
+.slide.rel-page .rel-card{flex:0 0 calc((100% - 4*12px)/5);max-width:calc((100% - 4*12px)/5)}
+.slide.rel-page .rel-card .wx-cvr{aspect-ratio:2.2/1}
+.slide.rel-page .rel-card .wx-txt{padding:7px 9px 24px}
+.slide.rel-page .rel-card .wx-txt b{font-size:11px;line-height:1.42}
+.slide.rel-page .wx-foot{margin-top:10px}
+
+/* SIACA：压缩上半（名片+文案），下面加一排 4 篇文章 */
+.slide.sx-page .siaca-wrap{height:auto;align-items:start;gap:4vw;margin-top:4px}
+.slide.sx-page .namecard{padding:16px 20px 0;box-shadow:8px 8px 0 rgba(34,20,9,.5)}
+.slide.sx-page .nc-head{padding-bottom:12px}
+.slide.sx-page .nc-logo{width:58px;height:58px}
+.slide.sx-page .nc-title b{font-size:clamp(20px,2vw,28px)}
+.slide.sx-page .nc-verified{font-size:10px;margin-top:2px}
+.slide.sx-page .nc-desc{font-size:12px;line-height:1.5;margin-top:10px}
+.slide.sx-page .nc-stats{margin-top:9px;font-size:11px}
+.slide.sx-page .nc-stats b{font-size:17px}
+.slide.sx-page .nc-link{font-size:9.5px;margin-top:9px}
+.slide.sx-page .nc-cta{margin:12px -20px 0;padding:10px 20px;font-size:14px}
+.slide.sx-page .nc-cta span{font-size:19px}
+.slide.sx-page .siaca-copy .script{font-size:clamp(24px,2.8vw,40px)}
+.slide.sx-page .siaca-copy p{font-size:12.5px;line-height:1.6;margin-top:12px;max-width:none}
+.slide.sx-page .siaca-case{margin-top:12px;padding:11px 14px}
+.slide.sx-page .siaca-case b{font-size:12.5px}
+.slide.sx-page .siaca-case p{font-size:11px;line-height:1.5;margin-top:4px}
+.slide.sx-page .siaca-copy .eyebrow{margin-top:10px;font-size:10px}
+.slide.sx-page .works-head{margin-bottom:6px}
+
+.siaca-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+.sx-card{
+  position:relative;display:block;background:#fff;color:var(--brown);
+  border:2px solid var(--brown);box-shadow:4px 4px 0 rgba(34,20,9,.6);
+  overflow:hidden;transition:transform .2s;
+}
+.sx-card:hover{transform:translateY(-5px) rotate(-.6deg);z-index:5}
+.sx-cvr{aspect-ratio:2.6/1;background-size:cover;background-position:center;border-bottom:2px solid var(--brown)}
+.sx-txt{padding:8px 10px 24px}
+.sx-cat{display:block;font-family:var(--mono);font-size:9px;color:#2D6A4F;letter-spacing:.04em;margin-bottom:4px}
+.sx-txt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.4;font-weight:700}
+
+/* v6 响应式覆盖（上述高特异性规则需同步降级） */
+@media (max-width:1100px){
+  .slide.wx-page .wx-grid{grid-template-columns:repeat(3,1fr)}
+  .slide.rel-page .rel-card{flex-basis:calc((100% - 2*12px)/3);max-width:calc((100% - 2*12px)/3)}
+  .siaca-grid{grid-template-columns:repeat(2,1fr)}
+  .slide.sx-page .siaca-wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .slide.wx-page .wx-grid{grid-template-columns:repeat(2,1fr)}
+  .slide.rel-page .rel-card{flex-basis:calc((100% - 12px)/2);max-width:calc((100% - 12px)/2)}
+  .slide.sx-page .siaca-wrap{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:560px){
+  .siaca-grid{grid-template-columns:repeat(2,1fr)}
+  .slide.rel-page .rel-card{flex-basis:calc((100% - 12px)/2);max-width:calc((100% - 12px)/2)}
+}
+
+/* 学校页 12 篇 4×3：底部说明再松一点 */
+.slide.wx-page .wx-grid{gap:9px}
+
+/* v6b：学校页 14 篇改 5 列 3 行（5+5+4，末行居中），避免 4×4 溢出 */
+.slide.wx-page .wx-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:9px;
+}
+.slide.wx-page .wx-card{flex:0 0 calc((100% - 4*9px)/5);max-width:calc((100% - 4*9px)/5)}
+.slide.wx-page .wx-cvr{aspect-ratio:2.6/1}
+.slide.wx-page .wx-txt{padding:5px 8px 20px}
+.slide.wx-page .wx-txt b{font-size:10.5px;line-height:1.38}
+.slide.wx-page .wx-foot{margin-top:10px}
+@media (max-width:1100px){.slide.wx-page .wx-card{flex-basis:calc((100% - 2*9px)/3);max-width:calc((100% - 2*9px)/3)}}
+@media (max-width:900px){.slide.wx-page .wx-card{flex-basis:calc((100% - 9px)/2);max-width:calc((100% - 9px)/2)}}
+
+/* v6c：学校页 14 篇底部说明与页码重叠 → 压扁封面腾空间 */
+.slide.wx-page .wx-cvr{aspect-ratio:3.2/1}
+.slide.wx-page .wx-txt{padding:4px 8px 19px}
+.slide.wx-page .wx-foot{margin-top:5px;font-size:9.5px}
 
 /* 封面图：统一放 assets/covers/，相对路径引用 */
 .img-bili1{background-image:url(assets/covers/bili1.jpg)}
@@ -534,6 +624,15 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .img-p-scene-1-weila{background-image:url(assets/covers/p-scene-1-weila.jpg)}
 .img-p-scene-2-zhongla{background-image:url(assets/covers/p-scene-2-zhongla.jpg)}
 .img-p-scene-3-tela{background-image:url(assets/covers/p-scene-3-tela.jpg)}
+.img-rel6{background-image:url(assets/covers/rel6.jpg)}
+.img-rel7{background-image:url(assets/covers/rel7.jpg)}
+.img-rel8{background-image:url(assets/covers/rel8.jpg)}
+.img-sx1{background-image:url(assets/covers/sx1.jpg)}
+.img-sx2{background-image:url(assets/covers/sx2.jpg)}
+.img-sx3{background-image:url(assets/covers/sx3.jpg)}
+.img-sx4{background-image:url(assets/covers/sx4.jpg)}
+.img-new6{background-image:url(assets/covers/new6.jpg)}
+.img-new7{background-image:url(assets/covers/new7.jpg)}
 
 </style>
 
@@ -690,18 +789,19 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/E8VqmVnC4ejnkQqZGSyPWQ" target="_blank" rel="noopener"><div class="wx-cvr img-new5"></div><div class="wx-txt"><span class="wx-cat">NEW · 开学典礼</span><b>西南民族大学举行 2026 级新生开学典礼</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/43ZKQry_mjQaijEdWw_C0Q" target="_blank" rel="noopener"><div class="wx-cvr img-lib1"></div><div class="wx-txt"><span class="wx-cat">NEW · 图书馆</span><b>@2026 级新生，图书馆想把这些「宝藏服务」都告诉你</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/qTVfkAQglY11VDyLLE-4Eg" target="_blank" rel="noopener"><div class="wx-cvr img-sch1"></div><div class="wx-txt"><span class="wx-cat">毕业典礼报道</span><b>今朝礼成！愿 8614 名民大学子扶摇凌云、前路坦荡！</b></div><span class="open-badge">↗</span></a>
-    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/_ifo8GA-p_36IjrVgua5vQ" target="_blank" rel="noopener"><div class="wx-cvr img-sch2"></div><div class="wx-txt"><span class="wx-cat">国际报道</span><b>国际前沿｜国际人道工作者在关注什么？2026 日内瓦 HNPW 回顾</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/f63G9LRQ8adTgcot6vrmaw" target="_blank" rel="noopener"><div class="wx-cvr img-sch4"></div><div class="wx-txt"><span class="wx-cat">新闻报道</span><b>点赞！民大学子再登《人民日报》</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/ENkPAhn5MqrLT3OcC8eXIA" target="_blank" rel="noopener"><div class="wx-cvr img-sch6"></div><div class="wx-txt"><span class="wx-cat">校园人物</span><b>不止突破，这里有民大青春该有的模 Young！</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/2aEwjHTKOx9nFVDYs9FhqA" target="_blank" rel="noopener"><div class="wx-cvr img-sch7"></div><div class="wx-txt"><span class="wx-cat">图书馆 · 活动策划</span><b>2026 年 4·23 世界读书日｜「一骑绝尘·跨界阅读赛」</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/EVLgGlKjl5c_ymvQi7tTFw" target="_blank" rel="noopener"><div class="wx-cvr img-sch8"></div><div class="wx-txt"><span class="wx-cat">人文关怀</span><b>春天在民大，「她」在春天里</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rise" href="https://mp.weixin.qq.com/s/Gruq11Mt8QO1_6rvkg2vwQ" target="_blank" rel="noopener"><div class="wx-cvr img-sch9"></div><div class="wx-txt"><span class="wx-cat">图书馆 · 活动推广</span><b>春和景明，阅启新程｜图书馆邀你共赴书香之约</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/Qd2PYDWN5t87Nx8ASRXeYA" target="_blank" rel="noopener"><div class="wx-cvr img-new6"></div><div class="wx-txt"><span class="wx-cat">NEW · 校园人物</span><b>全员上岸！一间宿舍的四种逐梦姿态</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rise" href="https://mp.weixin.qq.com/s/tyBX88VHIKgh5DhUgFvmig" target="_blank" rel="noopener"><div class="wx-cvr img-new7"></div><div class="wx-txt"><span class="wx-cat">NEW · 新生数据</span><b>民大与你一见倾「新」，2026 本（预）科新生大数据来啦！</b></div><span class="open-badge">↗</span></a>
   </div>
-  <div class="wx-foot">点任意一张，直接打开原文 ↗　·　本页 13 篇，标 NEW 的是这学期新做的</div>
+  <div class="wx-foot">点任意一张，直接打开原文 ↗　·　本页 14 篇，标 NEW 的是这学期新做的</div>
 </section>
 
 <!-- 05 SIACA 账号名片 -->
-<section class="slide s-coral">
+<section class="slide s-coral sx-page">
   <div class="works-head">
     <div><span class="eyebrow">02 / 03　公众号作品</span><h2 class="mega rise" style="color:var(--cream)">SIACA</h2></div>
     <span class="script" style="color:var(--lime)">这个号，我主要负责运营</span>
@@ -727,11 +827,17 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
       <span class="eyebrow rise">2026.07 — 至今　·　兼职志愿者</span>
     </div>
   </div>
+  <div class="siaca-grid">
+    <a class="sx-card rise" href="https://mp.weixin.qq.com/s/zslyTQ3-RkswdSCXmTTWIg" target="_blank" rel="noopener"><div class="sx-cvr img-sx1"></div><div class="sx-txt"><span class="sx-cat">艺术周 · 活动</span><b>艺术走出展厅，重塑公共生活</b></div><span class="open-badge">↗</span></a>
+    <a class="sx-card rise" href="https://mp.weixin.qq.com/s/DfOzTKj-nkXPg_r9eeT47Q" target="_blank" rel="noopener"><div class="sx-cvr img-sx2"></div><div class="sx-txt"><span class="sx-cat">艺术周 · 活动</span><b>AI 与艺术，创造力不再由工具定义</b></div><span class="open-badge">↗</span></a>
+    <a class="sx-card rise" href="https://mp.weixin.qq.com/s/hE-pbNHZaGfHoHRqk7u2DA" target="_blank" rel="noopener"><div class="sx-cvr img-sx3"></div><div class="sx-txt"><span class="sx-cat">艺术周 · 活动</span><b>当艺术重新回到每个人的生活</b></div><span class="open-badge">↗</span></a>
+    <a class="sx-card rise" href="https://mp.weixin.qq.com/s/8RbP_c4ma35abdASI4avGA" target="_blank" rel="noopener"><div class="sx-cvr img-sx4"></div><div class="sx-txt"><span class="sx-cat">思潮</span><b>视觉系：被低估的舞台艺术</b></div><span class="open-badge">↗</span></a>
+  </div>
   <svg class="star" style="width:34px;top:16%;right:9%"><use href="#star"/></svg>
 </section>
 
 <!-- 06 救灾协调会文章 -->
-<section class="slide s-brown">
+<section class="slide s-brown rel-page">
   <div class="works-head">
     <div><span class="eyebrow">03 / 03　公众号作品</span><h2 class="mega rise" style="color:var(--lime)">RELIEF</h2></div>
     <span class="script">基金会救灾协调会 · 公众号编辑</span>
@@ -742,8 +848,12 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
     <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/WUv25D3tdb3BtfnYeMNbAw" target="_blank" rel="noopener"><div class="wx-cvr img-rel3"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>厄尔尼诺事件应对：预先行动建议与备灾指南</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/Sp4nLATlVHPX4KtGH4J3DQ" target="_blank" rel="noopener"><div class="wx-cvr img-rel4"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>滑坡与泥石流多主体、分阶段防灾救灾指南</b></div><span class="open-badge">↗</span></a>
     <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/H6vc5v5_Xo0f42Yo9nYecQ" target="_blank" rel="noopener"><div class="wx-cvr img-rel5"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>防患于未然：多灾种早期预警系统的范式重构与实践路径</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/_ifo8GA-p_36IjrVgua5vQ" target="_blank" rel="noopener"><div class="wx-cvr img-sch2"></div><div class="wx-txt"><span class="wx-cat">HNPW 之声</span><b>国际前沿｜国际人道工作者在关注什么？2026 日内瓦 HNPW 回顾</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/0iBrWPa4bnamveNdRHrvzg" target="_blank" rel="noopener"><div class="wx-cvr img-rel6"></div><div class="wx-txt"><span class="wx-cat">工具分享</span><b>从看见灾情到找准需求：国际灾害需求评估工具与经典案例介绍</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/qQuOFkMoQBEPWMDSuUZB_g" target="_blank" rel="noopener"><div class="wx-cvr img-rel7"></div><div class="wx-txt"><span class="wx-cat">HNPW 之声</span><b>不止于救援：灾害响应如何为长期韧性重建奠定基础</b></div><span class="open-badge">↗</span></a>
+    <a class="wx-card rel-card rise" href="https://mp.weixin.qq.com/s/wqfZmYacIRV8U9bkwgVrNA" target="_blank" rel="noopener"><div class="wx-cvr img-rel8"></div><div class="wx-txt"><span class="wx-cat">HNPW 之声</span><b>教育应急前沿：国际教育预先行动案例与经验</b></div><span class="open-badge">↗</span></a>
   </div>
-  <div class="wx-foot">2026.04 — 至今　·　兼职志愿者 / 公众号编辑　·　点任意一张打开原文 ↗</div>
+  <div class="wx-foot">2026.04 — 至今　·　兼职志愿者 / 公众号编辑　·　点任意一张打开原文 ↗　·　本页 9 篇</div>
 </section>
 
 <!-- 07 数据叙事 -->
