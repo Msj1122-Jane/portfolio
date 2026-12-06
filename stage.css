@@ -563,3 +563,14 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .slide.wx-page .wx-cvr{aspect-ratio:3.2/1}
 .slide.wx-page .wx-txt{padding:4px 8px 19px}
 .slide.wx-page .wx-foot{margin-top:5px;font-size:9.5px}
+
+/* v7：GitHub 线上项目页 */
+.gh-grid{grid-template-columns:repeat(2,1fr);gap:26px;margin-top:10px}
+.gh-grid .work-cover{aspect-ratio:16/8}
+.gh-grid .work-body h3{font-size:23px}
+.gh-grid .work-body p{font-size:13px;line-height:1.72}
+.gh-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--cream)}
+.gh-links a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(166,255,128,.5);padding-bottom:2px}
+.gh-links a:hover{color:#fff;border-color:#fff}
+.gh-links span{opacity:.65}
+@media (max-width:900px){.gh-grid{grid-template-columns:1fr}.gh-links{gap:10px;font-size:10px}}
