@@ -580,3 +580,9 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .award-tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
 .award-tags span{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--brown);background:var(--lime);padding:5px 11px;border-radius:2px;white-space:nowrap}
 @media (max-width:900px){.award-tags span{font-size:10px;padding:4px 8px}}
+
+
+/* v10：12 屏 GitHub 账号入口做成醒目胶囊按钮 */
+.gh-links a.gh-acct{color:var(--brown);background:var(--lime);border:0;border-bottom:0;border-radius:999px;padding:9px 18px;font-size:12px;font-weight:700;letter-spacing:.02em;text-decoration:none}
+.gh-links a.gh-acct:hover{background:#fff;color:var(--brown)}
+@media (max-width:900px){.gh-links a.gh-acct{font-size:11px;padding:7px 14px}}

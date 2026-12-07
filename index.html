@@ -592,6 +592,12 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .award-tags span{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--brown);background:var(--lime);padding:5px 11px;border-radius:2px;white-space:nowrap}
 @media (max-width:900px){.award-tags span{font-size:10px;padding:4px 8px}}
 
+
+/* v10：12 屏 GitHub 账号入口做成醒目胶囊按钮 */
+.gh-links a.gh-acct{color:var(--brown);background:var(--lime);border:0;border-bottom:0;border-radius:999px;padding:9px 18px;font-size:12px;font-weight:700;letter-spacing:.02em;text-decoration:none}
+.gh-links a.gh-acct:hover{background:#fff;color:var(--brown)}
+@media (max-width:900px){.gh-links a.gh-acct{font-size:11px;padding:7px 14px}}
+
 /* 封面图：统一放 assets/covers/，相对路径引用 */
 .img-bili1{background-image:url(assets/covers/bili1.jpg)}
 .img-bili2{background-image:url(assets/covers/bili2.jpg)}
@@ -653,6 +659,7 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .img-new8{background-image:url(assets/covers/new8.jpg)}
 .img-gh-game{background-image:url(assets/covers/gh-game.jpg)}
 .img-gh-tools{background-image:url(assets/covers/gh-tools.jpg)}
+.img-gh-datanews{background-image:url(assets/covers/gh-datanews.jpg)}
 
 </style>
 
@@ -977,9 +984,9 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 <section class="slide s-brown gh-page">
   <div class="works-head"><div><span class="eyebrow">精选 04　线上项目</span><h2 class="mega rise" style="color:var(--lime)">GITHUB</h2></div><span class="script" style="color:var(--cream)">点开就能玩，点开就能用</span></div>
   <div class="work-grid gh-grid">
-    <a class="work-card rise" href="https://msj1122-jane.github.io/bu-shaoxin-xiaoguan/" target="_blank" rel="noopener">
-      <div class="work-cover img-gh-game"><span class="work-tag">成品 · 可试玩</span><span class="open-badge">↗</span></div>
-      <div class="work-body"><h3>不烧心小馆</h3><p>像素风早餐铺经营网页小游戏。页面结构、交互逻辑与前端部署独立完成，已通过 GitHub Pages 上线，点开即可试玩。</p><div class="wk-meta">独立开发 · 打开游戏 ↗</div></div>
+    <a class="work-card rise" href="https://github.com/Msj1122-Jane/datanews-dashboard" target="_blank" rel="noopener">
+      <div class="work-cover img-gh-datanews"><span class="work-tag">公开仓库</span><span class="open-badge">↗</span></div>
+      <div class="work-body"><h3>数据新闻大赛 · 战队指挥部</h3><p>第十一届中国数据新闻大赛战队管理面板。比赛要求、往期作品、任务进度、团队与 AI 工作台收在一个页面，数据保存在本地浏览器，支持导出 / 导入同步。</p><div class="wk-meta">datanews-dashboard · 打开 GitHub 仓库 ↗</div></div>
     </a>
     <a class="work-card rise" href="https://msj1122-jane.github.io/tools-nav/" target="_blank" rel="noopener">
       <div class="work-cover img-gh-tools"><span class="work-tag">持续更新</span><span class="open-badge">↗</span></div>
@@ -987,10 +994,10 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
     </a>
   </div>
   <div class="gh-links">
-    <a href="https://github.com/Msj1122-Jane" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+    <a class="gh-acct" href="https://github.com/Msj1122-Jane" target="_blank" rel="noopener">我的 GitHub 账号 · 全部仓库 ↗</a>
     <span>本站其他线上作品：</span>
     <a href="https://msj1122-jane.github.io/invasive-species-china/" target="_blank" rel="noopener">守卫国门 ↗</a>
-    <a href="https://msj1122-jane.github.io/datanews-dashboard/" target="_blank" rel="noopener">生发万象 ↗</a>
+    <a href="https://msj1122-jane.github.io/datanews-dashboard/" target="_blank" rel="noopener">战队指挥部 ↗</a>
     <a href="https://msj1122-jane.github.io/slow-train/" target="_blank" rel="noopener">时速 40 公里的承诺 ↗</a>
   </div>
   <div class="dash" style="margin-top:18px"></div>
