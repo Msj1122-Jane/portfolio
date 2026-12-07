@@ -574,3 +574,9 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .gh-links a:hover{color:#fff;border-color:#fff}
 .gh-links span{opacity:.65}
 @media (max-width:900px){.gh-grid{grid-template-columns:1fr}.gh-links{gap:10px;font-size:10px}}
+
+
+/* v9：13 屏奖项高亮标签（诊断：从底部小字升格到 WHAT I DO 下方） */
+.award-tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.award-tags span{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--brown);background:var(--lime);padding:5px 11px;border-radius:2px;white-space:nowrap}
+@media (max-width:900px){.award-tags span{font-size:10px;padding:4px 8px}}
