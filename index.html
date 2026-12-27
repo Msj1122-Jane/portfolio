@@ -7,7 +7,7 @@
 <meta name="description" content="马仕瑾，西南民族大学新闻学专业。内容策划、公众号运营、数据新闻与影像作品集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* ============================================================
    马仕瑾 · 作品集 v4
@@ -661,6 +661,12 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 .img-gh-tools{background-image:url(assets/covers/gh-tools.jpg)}
 .img-gh-datanews{background-image:url(assets/covers/gh-datanews.jpg)}
 
+/* Keep offscreen covers out of the initial network queue. */
+.slide:not(.ready) [class*="img-"]{background-image:none!important}
+.slide.initial .rise{transition:none}
+@media (max-width:900px){
+  .slide.seen .rise{opacity:1;transform:none}
+}
 </style>
 
 </head>
@@ -1084,6 +1090,8 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 
   function sync(i) {
     current = Math.max(0, Math.min(total - 1, i));
+    slides[current].classList.add('ready', 'seen');
+    if (current !== start) slides[start].classList.remove('initial');
     dotEls.forEach(function (d, k) { d.classList.toggle('on', k === current); });
     if (page) page.textContent = pad(current + 1) + ' / ' + pad(total);
     if (bar) bar.style.width = ((current + 1) / total * 100) + '%';
@@ -1126,17 +1134,22 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
 
   /* 滚动同步（触控板 / 拖拽 / 移动端纵向） */
   var ticking = false;
-  deck.addEventListener('scroll', function () {
+  function trackSlide() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
-      var i = mobile()
-        ? Math.round(deck.scrollTop / (slides[0].offsetHeight || 1))
-        : Math.round(deck.scrollLeft / (deck.clientWidth || 1));
+      var i = Math.round(deck.scrollLeft / (deck.clientWidth || 1));
+      if (mobile()) {
+        // In the vertical layout the window scrolls and sections vary in height.
+        i = 0;
+        while (i + 1 < total && slides[i + 1].getBoundingClientRect().top <= innerHeight * .45) i++;
+      }
       if (i !== current) sync(i);
       ticking = false;
     });
-  }, { passive: true });
+  }
+  deck.addEventListener('scroll', trackSlide, { passive: true });
+  window.addEventListener('scroll', trackSlide, { passive: true });
 
   /* 菜单 */
   function openMenu() { menu.classList.remove('hidden'); }
@@ -1157,14 +1170,23 @@ a:hover .open-badge{transform:rotate(45deg) scale(1.12)}
   var m = location.hash.match(/^#p(\d+)$/);
   var start = m ? Math.max(0, Math.min(total - 1, parseInt(m[1], 10) - 1)) : 0;
 
-  /* 初始化 */
+  // Deep links should land immediately, even when external fonts are offline.
+  slides[start].classList.add('initial');
   sync(start);
-  window.addEventListener('load', function () {
-    if (start > 0) go(start);
-    else slides[0].classList.add('active');
-  });
-  /* 无 load 兜底 */
-  setTimeout(function () { slides[start].classList.add('active'); }, 300);
+  if (start > 0) slides[start].scrollIntoView({behavior:'instant', block:'start', inline:'start'});
+
+  if ('IntersectionObserver' in window) {
+    var nearby = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('ready', 'seen');
+        nearby.unobserve(entry.target);
+      });
+    }, {rootMargin:'260px'});
+    slides.forEach(function (slide) { nearby.observe(slide); });
+  } else {
+    slides.forEach(function (slide) { slide.classList.add('ready', 'seen'); });
+  }
 })();
 
 </script>
